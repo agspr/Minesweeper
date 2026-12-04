@@ -134,5 +134,6 @@
   "sceneRemind": "Remind",
   "sceneReminded": "Reminded",
   "eraseFirst": "Use the backspace button to erase it first.",
-  "startOnMarkedCell": "Start on the marked cell: it's safe, and from there you never have to guess."
+  "startOnMarkedCell": "Start on the marked cell: it's safe, and from there you never have to guess.",
+  "noMinesLeftToFlag": "No mines left to flag: to win, open the safe cells that are left."
 }

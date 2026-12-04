@@ -325,4 +325,8 @@ class LEn extends L {
   @override
   String get startOnMarkedCell =>
       'Start on the marked cell: it\'s safe, and from there you never have to guess.';
+
+  @override
+  String get noMinesLeftToFlag =>
+      'No mines left to flag: to win, open the safe cells that are left.';
 }

@@ -325,4 +325,8 @@ class LEs extends L {
   @override
   String get startOnMarkedCell =>
       'Empieza por la casilla marcada: es segura, y desde ahí no hace falta adivinar.';
+
+  @override
+  String get noMinesLeftToFlag =>
+      'Ya no quedan minas por marcar: para ganar, abre las casillas seguras que faltan.';
 }

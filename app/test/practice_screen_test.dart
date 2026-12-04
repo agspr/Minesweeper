@@ -67,6 +67,21 @@ void main() {
     await tester.pump();
   }
 
+  /// ¿Se VE el aviso? Su texto está siempre en el árbol —`AvisoFlotante` solo
+  /// lo desliza y lo apaga—, así que encontrarlo no prueba que haya salido.
+  bool aLaVista(WidgetTester tester, String texto) =>
+      tester
+          .widget<AnimatedOpacity>(
+            find
+                .ancestor(
+                  of: find.textContaining(texto),
+                  matching: find.byType(AnimatedOpacity),
+                )
+                .first,
+          )
+          .opacity ==
+      1;
+
   void sized(WidgetTester tester) {
     tester.view.physicalSize = const Size(430, 932);
     tester.view.devicePixelRatio = 1.0;
@@ -194,7 +209,7 @@ void main() {
     c.tapCellOnBoard(0); // la salida va siempre en el interior
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining(aviso), findsOneWidget);
+    expect(aLaVista(tester, aviso), isTrue);
     expect(c.board!.isRevealed(0), isFalse);
 
     // Se va solo, y abrir la salida no lo vuelve a sacar.
@@ -203,6 +218,31 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(c.board!.isRevealed(c.board!.safeStart), isTrue);
     expect(c.avisosDeSalida.value, 1);
+  });
+
+  testWidgets('con el contador a cero y la partida sin ganar, lo dice en pantalla', (
+    tester,
+  ) async {
+    sized(tester);
+    final c = await loadedIn(tester);
+
+    await tester.pumpWidget(wrap(c));
+    await tester.pump();
+    await entrarAlTablero(tester, c);
+
+    final b = c.board!;
+    c.tapCellOnBoard(b.safeStart);
+    await tester.pump();
+    const aviso = 'Ya no quedan minas por marcar';
+    for (var i = 0; i < b.boardCellCount; i++) {
+      if (b.isMine(i)) c.longPressCellOnBoard(i);
+    }
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(b.remainingMines, 0);
+    expect(c.isFinished, isFalse);
+    expect(aLaVista(tester, aviso), isTrue);
+    await tester.pump(const Duration(seconds: 3));
   });
 
   testWidgets('la pantalla de nivel se ve al entrar, con los tres niveles', (

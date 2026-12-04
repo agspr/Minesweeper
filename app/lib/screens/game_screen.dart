@@ -403,6 +403,14 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                     icono: Icons.adjust_rounded,
                     ocultarCon: c,
                   ),
+                  // Contador a cero y la partida sigue (ver
+                  // `_avisarSiNoQuedanMinas` en el controlador).
+                  AvisoFlotante(
+                    disparo: c.avisosDeContadorACero,
+                    texto: l.noMinesLeftToFlag,
+                    icono: Icons.flag_outlined,
+                    ocultarCon: c,
+                  ),
                 ],
               ),
               board: SudokuBoardView(

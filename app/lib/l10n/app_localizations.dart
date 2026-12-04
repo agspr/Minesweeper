@@ -612,6 +612,12 @@ abstract class L {
   /// In es, this message translates to:
   /// **'Empieza por la casilla marcada: es segura, y desde ahí no hace falta adivinar.'**
   String get startOnMarkedCell;
+
+  /// Aviso al poner una bandera que deja el contador de minas a cero sin haber ganado. Se gana abriendo todas las seguras; las banderas no cuentan. Sale por la CUENTA, no porque las banderas estén bien (eso sería decir dónde están las minas), así que el texto no puede afirmar que lo estén. Lo pidió el caso de @lrtb86, 4-12-2026.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya no quedan minas por marcar: para ganar, abre las casillas seguras que faltan.'**
+  String get noMinesLeftToFlag;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

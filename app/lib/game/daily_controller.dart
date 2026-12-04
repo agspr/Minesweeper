@@ -102,6 +102,11 @@ class DailyController extends ChangeNotifier {
   /// decir que se empieza por ahí.
   final ValueNotifier<int> avisosDeSalida = ValueNotifier(0);
 
+  /// Cuántas veces se puso una bandera que dejó el contador de minas a cero
+  /// sin que la partida terminara. Solo sube: la pantalla lo escucha para
+  /// decir que se gana abriendo, no marcando (ver `_avisarSiNoQuedanMinas`).
+  final ValueNotifier<int> avisosDeContadorACero = ValueNotifier(0);
+
   int _accumulatedSeconds = 0;
   DateTime? _runningSince;
 
@@ -350,6 +355,22 @@ class DailyController extends ChangeNotifier {
     b.toggleFlag(_selected);
     _save();
     notifyListeners();
+    _avisarSiNoQuedanMinas(b);
+  }
+
+  /// **Contador a cero y la partida sigue: se gana abriendo, no marcando.**
+  /// @lrtb86 (4-12-2026) tenía las diez minas contadas —nueve banderas y una
+  /// pisada— y la esquina segura por abrir. Al no pasar nada creyó que una
+  /// bandera estaba mal, quitó dos buenas, las abrió y perdió. Se avisa al
+  /// PONER una bandera que deja el contador a cero (o con él ya a cero),
+  /// mirando la cuenta y no si las banderas están bien: avisar solo cuando
+  /// lo están sería decir cuáles son minas. Va DESPUÉS de `notifyListeners`,
+  /// que esconde los avisos (`AvisoFlotante.ocultarCon`): antes, saldría y
+  /// se iría en el mismo instante.
+  void _avisarSiNoQuedanMinas(SudokuBoard b) {
+    if (b.isFlagged(_selected) && !b.isFinished && b.remainingMines == 0) {
+      avisosDeContadorACero.value++;
+    }
   }
 
   bool get isFlagMode => _notesMode;
@@ -561,6 +582,7 @@ class DailyController extends ChangeNotifier {
     guardados.dispose();
     intentosDeSobrescribir.dispose();
     avisosDeSalida.dispose();
+    avisosDeContadorACero.dispose();
     super.dispose();
   }
 }

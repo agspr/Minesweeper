@@ -39,6 +39,11 @@ moved to Minesweeper; when you find a user-visible Nona/sudoku leftover, that
   2026's 365 days some other blank start forces a guess. Clásico practice
   marks no start at all.
 - **Three strikes**: the third detonated mine loses the board.
+- **You win by opening every safe cell; flags are optional.** A flag that
+  leaves the mine counter at 0 without a win shows «Ya no quedan minas por
+  marcar…» (by the count, never by whether the flags are right — that would
+  say where the mines are). @lrtb86 lost the 2026-12-04 daily without it:
+  counter at 0, one safe cell left, he took down two good flags and opened them.
 - **Scoring** (`lib/game/scoring.dart`, mirrored server-side in
   `Juegos Senda/backend/functions/scoring/minesweeper.json` + `scoring.js`):
   cleared = base − 15 % per mine (capped at 3); **lost = fixed 15 % of base and
