@@ -22,6 +22,12 @@ const int kMine = 9;
 
 /// Valor escrito en `entries` cuando el jugador detona una mina (`!= kMine`,
 /// por lo que `isWrong(cell)` es verdadero).
+///
+/// **Ojo: vale lo mismo que una segura sin minas vecinas (`1`), y su bit
+/// (`bitOf(1)`) es `kFlagBit`.** Nada puede distinguir una detonada de un cero
+/// mirando solo `entries`, ni tratarla como «una cifra escrita» sin tocar
+/// banderas: hay que mirar también `solution`. No se cambia el valor porque
+/// las partidas guardadas lo llevan escrito. Ya costó dos fallos (4-12-2026).
 const int kDetonated = 1;
 
 /// Bit en `notes[cell]` que representa una bandera colocada por el jugador.

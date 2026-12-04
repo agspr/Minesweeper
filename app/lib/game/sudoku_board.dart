@@ -182,12 +182,18 @@ class SudokuBoard {
   }
 
   /// Casillas seguras descubiertas en el tablero.
+  ///
+  /// Una segura está abierta cuando muestra SU valor (`entries == solution`).
+  /// Antes se contaba «escrita y no detonada» (`!= kDetonated`), pero
+  /// `kDetonated` vale 1, que es justo lo que muestra una casilla sin minas
+  /// vecinas: los ceros no contaban nunca, y el % descubierto que se guarda
+  /// (y que puntúa por tramos la diaria sin terminar) salía muy por debajo
+  /// del real — 66 % con 53 de 54 seguras abiertas (@lrtb86, 4-12-2026).
+  /// Las minas detonadas no hace falta excluirlas: son minas.
   int get revealedSafeCount {
     var n = 0;
     for (var cell = 0; cell < solution.length; cell++) {
-      if (solution[cell] != kMine &&
-          entries[cell] != 0 &&
-          entries[cell] != kDetonated) {
+      if (solution[cell] != kMine && entries[cell] == solution[cell]) {
         n++;
       }
     }
@@ -320,6 +326,10 @@ class SudokuBoard {
       entries[c] = solution[c];
       notes[c] = 0;
 
+      // Al abrir un cero (`solution == 1`), `bitOf(1)` es `kFlagBit`: esto
+      // les quita la bandera a sus vecinas, y la cascada las abre. Es a
+      // propósito: junto a un cero no hay minas, así que esas banderas están
+      // mal por fuerza. Con otras cifras no toca la bandera.
       final bit = bitOf(solution[c]);
       for (final p in _neighbors[c]) {
         if (notes[p] & bit != 0) {
@@ -438,11 +448,19 @@ class SudokuBoard {
     entries[cell] = digit;
     notes[cell] = 0;
 
-    final bit = bitOf(digit);
-    for (final p in _neighbors[cell]) {
-      if (notes[p] & bit != 0) {
-        move.notes.putIfAbsent(p, () => notes[p]);
-        notes[p] &= ~bit;
+    // **Una mina detonada no toca a sus vecinas.** Limpiar la cifra escrita de
+    // las anotaciones vecinas es herencia del sudoku, y la detonación se
+    // escribe como `kDetonated` = 1, cuyo bit es el de la bandera: cada mina
+    // que se pisaba les quitaba en silencio la bandera a las minas de al lado,
+    // que luego se veían sin marcar y se podían tocar (4-12-2026).
+    final detonacion = digit == kDetonated && solution[cell] == kMine;
+    if (!detonacion) {
+      final bit = bitOf(digit);
+      for (final p in _neighbors[cell]) {
+        if (notes[p] & bit != 0) {
+          move.notes.putIfAbsent(p, () => notes[p]);
+          notes[p] &= ~bit;
+        }
       }
     }
 
