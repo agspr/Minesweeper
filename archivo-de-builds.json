@@ -237,7 +237,7 @@
         "bytes": 7943115,
         "sha256": "2b97ad96ff770b9258dfb4c8d8afb8ec98f9b82f68031341b1581a86410d1430"
       },
-      "tienda": "Play pruebas internas, 24-11-2026 · App Store Connect (TestFlight), 24-11-2026"
+      "tienda": "Play pruebas internas, 24-11-2026 · App Store Connect (TestFlight), 24-11-2026 · Play producción, en vivo 26-11-2026 · App Store 1.0.0 (rechazada 26-11-2026, 2.1)"
     },
     "17": {
       "version": "1.0.0",
@@ -258,7 +258,8 @@
         "fichero": "minesweeper-1.0.0-17-simbolos.zip",
         "bytes": 7944467,
         "sha256": "d45e212c37b63aedb046c8d0bce2cfbfc76ea63be206159a570c932d1f44442e"
-      }
+      },
+      "tienda": "Play pruebas internas, 5-12-2026 · Play producción (enviada a revisión, despliegue completo), 5-12-2026"
     }
   },
   "paquete_android": "com.sendallc.minesweeper",
