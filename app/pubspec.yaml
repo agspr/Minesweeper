@@ -10,7 +10,13 @@ publish_to: 'none'
 # nombre en el idioma de la pantalla en Más y borrar cuenta («Buscaminas» en
 # español), el paquete 0.89.2 («este dispositivo»), Sentry propio (`minesweeper`
 # en vez de `nona`) y el cifrado declarado exento en Info.plist.
-version: 1.0.0+16
+#
+# La 17 (5-12-2026) sigue en 1.0.0 porque la 1.0.0 de Apple no está a la
+# venta (rechazada el 26-11, pendiente de reenviar). Lleva: la salida marcada
+# como única casilla hasta abrirla (la promesa «sin adivinar» solo vale desde
+# ahí), pisar una mina ya no borra las banderas vecinas, el % descubierto
+# cuenta los ceros, y el aviso de contador a cero sin haber ganado.
+version: 1.0.0+17
 
 environment:
   sdk: ^3.13.0
