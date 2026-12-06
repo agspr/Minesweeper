@@ -259,7 +259,7 @@
         "bytes": 7944467,
         "sha256": "d45e212c37b63aedb046c8d0bce2cfbfc76ea63be206159a570c932d1f44442e"
       },
-      "tienda": "Play pruebas internas, 5-12-2026 · Play producción (enviada a revisión, despliegue completo), 5-12-2026"
+      "tienda": "Play pruebas internas, 5-12-2026 · Play producción (enviada a revisión, despliegue completo), 5-12-2026 · App Store Connect (TestFlight, VALID), 6-12-2026"
     }
   },
   "paquete_android": "com.sendallc.minesweeper",
