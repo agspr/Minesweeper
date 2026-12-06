@@ -10,8 +10,9 @@ guardadas en App Store Connect el 26-11).
 ## Antes de grabar
 
 1. **iPhone al día**: Ajustes › General › Actualización de software.
-2. **Build 16 desde TestFlight** (si no te sale, App Store Connect ›
-   TestFlight › Pruebas internas, y añádete). En TestFlight la compra va por
+2. **Build 17 desde TestFlight**, la que se reenvía (subida el 6-12-2026).
+   La app no tiene todavía ningún grupo de TestFlight: en App Store Connect ›
+   TestFlight › Pruebas internas, crea uno y añádete. En TestFlight la compra va por
    el entorno de pruebas de Apple: **no cobra**.
 3. **Una cuenta de usar y tirar, nunca la tuya.** El borrado de la grabación
    es «Eliminar todo»: borra la cuenta de Juegos Senda entera, en todos los
