@@ -6,6 +6,7 @@ import 'package:nona/game/daily_controller.dart';
 import 'package:nona/game/difficulty.dart';
 import 'package:nona/game/generator.dart';
 import 'package:nona/game/practice_controller.dart';
+import 'package:nona/services/haptics.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Un fallo vibra; lo demás, no.
@@ -272,20 +273,77 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     });
 
-    test('NO se pide el patrón de error: por debajo de API 30 es mudo', () async {
-      // `errorNotification` mapea a HapticFeedbackConstants.REJECT y solo
-      // desde API 30; el mínimo de Flutter es 24, y por debajo no hace nada
-      // sin avisar. Pedirlo aquí daría una garantía que la mitad de los
-      // teléfonos no cumple. El aviso lo sostiene `vibrate`, como siempre.
-      final c = PracticeController(await SharedPreferences.getInstance());
-      await c.load();
-      final cell = primeraVacia(c.board!.givens);
-      c.select(cell);
-      c.tapDigit(otro(c.board!.solution[cell]));
+    test(
+      'NO se pide el patrón de error: por debajo de API 30 es mudo',
+      () async {
+        // `errorNotification` mapea a HapticFeedbackConstants.REJECT y solo
+        // desde API 30; el mínimo de Flutter es 24, y por debajo no hace nada
+        // sin avisar. Pedirlo aquí daría una garantía que la mitad de los
+        // teléfonos no cumple. El aviso lo sostiene `vibrate`, como siempre.
+        final c = PracticeController(await SharedPreferences.getInstance());
+        await c.load();
+        final cell = primeraVacia(c.board!.givens);
+        c.select(cell);
+        c.tapDigit(otro(c.board!.solution[cell]));
 
-      expect(erroresDeSistema(), 0);
-      expect(fallos(), 1, reason: 'el zumbido de siempre no se toca');
-    });
+        expect(erroresDeSistema(), 0);
+        expect(fallos(), 1, reason: 'el zumbido de siempre no se toca');
+      },
+    );
   });
 
+  /// **Un teléfono que rechaza la vibración no llena Sentry** (7-12-2026). Un
+  /// Redmi con HyperOS mete el toque por `Vibrator.vibrate` dentro del proceso
+  /// de la app y, sin el permiso VIBRATE, lo rechaza; en Dart llega como
+  /// `PlatformException`. En CINCO fueron ~340 errores sin capturar en 20
+  /// minutos (CINCO-2Z). Aquí la plataforma dice que no a todas.
+  group('vibración rechazada', () {
+    setUp(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+            if (call.method == 'HapticFeedback.vibrate') {
+              vibraciones.add(call.arguments as String? ?? 'larga');
+              throw PlatformException(
+                code: 'error',
+                message:
+                    'vibrate: Neither user 10259 nor current process has '
+                    'android.permission.VIBRATE.',
+              );
+            }
+            return null;
+          });
+    });
+    tearDown(() => debugDefaultTargetPlatformOverride = null);
+
+    // Control: pedida a pelo, sin pasar por NonaHaptics, este simulacro SÍ hace
+    // fallar la vibración. Si dejara de hacerlo, la prueba de abajo pasaría
+    // sin probar nada.
+    test('el rechazo simulado llega a Dart como PlatformException', () async {
+      await expectLater(
+        HapticFeedback.vibrate(),
+        throwsA(isA<PlatformException>()),
+      );
+    });
+
+    test('ninguna vibración deja escapar el rechazo', () async {
+      // En iOS, para que `mistake` pida también `errorNotification`: así
+      // pasan por aquí las cuatro llamadas que existen.
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      NonaHaptics.tap();
+      NonaHaptics.select();
+      NonaHaptics.mistake();
+      // Un rechazo que se escapara haría caer esta prueba como error sin
+      // capturar.
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+
+      // Y se pidieron todas: tragarse el rechazo no cuesta ningún toque en un
+      // teléfono que sí vibra.
+      expect(vibraciones, [
+        'HapticFeedbackType.lightImpact',
+        'HapticFeedbackType.selectionClick',
+        'HapticFeedbackType.errorNotification',
+        'larga',
+      ]);
+    });
+  });
 }

@@ -52,6 +52,8 @@
 /// prueba sin simulador de plataforma esto no falla: simplemente no hace nada.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -62,14 +64,14 @@ abstract final class NonaHaptics {
   /// `lightImpact` y no `selectionClick`: el tic de selección en iPhone es tan
   /// leve que un pulgar apoyado en el cristal se lo pierde, y lo que se pide de
   /// un botón es notar que ha entrado.
-  static void tap() => HapticFeedback.lightImpact();
+  static void tap() => _vibrar(HapticFeedback.lightImpact);
 
   /// La selección del tablero CAMBIA de casilla.
   ///
   /// Lo disparan los controladores y no el widget, porque son el único sitio
   /// que sabe si la selección ha cambiado de verdad: volver a tocar la casilla
   /// ya seleccionada no mueve nada y no debe vibrar.
-  static void select() => HapticFeedback.selectionClick();
+  static void select() => _vibrar(HapticFeedback.selectionClick);
 
   /// Fallo: el patrón de error del sistema, y encima el zumbido de alerta.
   ///
@@ -113,8 +115,22 @@ abstract final class NonaHaptics {
     // El orden importa poco entre dos llamadas síncronas, pero se deja el
     // patrón delante: es el que hay que sentir, y el zumbido es el refuerzo.
     if (defaultTargetPlatform == TargetPlatform.iOS) {
-      HapticFeedback.errorNotification();
+      _vibrar(HapticFeedback.errorNotification);
     }
-    HapticFeedback.vibrate();
+    _vibrar(HapticFeedback.vibrate);
+  }
+
+  /// Todas pasan por aquí: pide la vibración sin esperarla y, si el sistema la
+  /// rechaza (`PlatformException`), nada, ese toque no vibra y ya está.
+  ///
+  /// Por qué (7-12-2026): en un Redmi con HyperOS el sistema mete el toque por
+  /// `Vibrator.vibrate` dentro del proceso de la app y, sin
+  /// `android.permission.VIBRATE`, lo rechaza. Como nadie espera el `Future`
+  /// de `HapticFeedback`, el rechazo llegaba a Sentry como error sin capturar
+  /// en cada toque: ~340 en 20 minutos de un jugador de CINCO (CINCO-2Z). El
+  /// permiso está ya en el manifiesto; esto es por si un teléfono aun así dice
+  /// que no. Cualquier otro error sí sale.
+  static void _vibrar(Future<void> Function() vibracion) {
+    unawaited(vibracion().onError<PlatformException>((_, _) {}));
   }
 }

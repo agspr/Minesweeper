@@ -577,11 +577,11 @@ packages:
     dependency: "direct main"
     description:
       path: package
-      ref: "package-v0.89.2"
-      resolved-ref: "9de42a0cf35f58381211839a71b4cce252503794"
+      ref: "package-v0.89.3"
+      resolved-ref: d9c3dfa5e02093bd8b87becfcae964f1ef5bc830
       url: "https://github.com/agspr/juegos-senda.git"
     source: git
-    version: "0.89.2"
+    version: "0.89.3"
   leak_tracker:
     dependency: transitive
     description:
