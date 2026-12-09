@@ -280,7 +280,8 @@
         "fichero": "minesweeper-1.0.0-18-simbolos.zip",
         "bytes": 7944232,
         "sha256": "23c58623eb59d99aff82fb13a57e0ae7213bf0e889825178fb8e680404bcf989"
-      }
+      },
+      "tienda": "Play pruebas internas, 9-12-2026"
     }
   },
   "paquete_android": "com.sendallc.minesweeper",
