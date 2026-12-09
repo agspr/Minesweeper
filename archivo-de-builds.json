@@ -259,7 +259,7 @@
         "bytes": 7944467,
         "sha256": "d45e212c37b63aedb046c8d0bce2cfbfc76ea63be206159a570c932d1f44442e"
       },
-      "tienda": "Play pruebas internas, 5-12-2026 · Play producción (enviada a revisión, despliegue completo), 5-12-2026 · App Store Connect (TestFlight, VALID), 6-12-2026"
+      "tienda": "Play pruebas internas, 5-12-2026 · Play producción, en vivo 5-12-2026 (sustituida por la 18 al aprobarse) · App Store Connect (TestFlight, VALID), 6-12-2026"
     },
     "18": {
       "version": "1.0.0",
@@ -281,7 +281,7 @@
         "bytes": 7944232,
         "sha256": "23c58623eb59d99aff82fb13a57e0ae7213bf0e889825178fb8e680404bcf989"
       },
-      "tienda": "Play pruebas internas, 9-12-2026"
+      "tienda": "Play pruebas internas, 9-12-2026 · Play producción (enviada a revisión, despliegue completo), 9-12-2026"
     }
   },
   "paquete_android": "com.sendallc.minesweeper",
