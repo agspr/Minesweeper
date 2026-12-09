@@ -103,9 +103,17 @@ to find:
 
 Accounts, friendships, leaderboard, invitations, purchases, ads and the
 platform screens (Más, sign-in, account deletion) come from the `juegos_senda`
-package, pinned **by tag, never by branch** (`ref: package-v0.89.2`). Moving
+package, pinned **by tag, never by branch** (`ref: package-v0.89.4`). Moving
 the pin pulls in everything since; the 0.90.x line changes ads, so Minesweeper
-gets patch tags on its own line when it needs a fix (as with 0.89.2).
+gets patch tags on its own line when it needs a fix (0.89.2–0.89.4, shared
+with Nona).
+
+«Otros Juegos Senda» in Más is `lib/otros_juegos.dart`: CINCO, Nona and, since
+2026-12-09, Minigrama (Play only). **A game without `tiendaIos` is hidden on
+iPhone** (`otrosJuegosPara`); when Minigrama ships on the App Store, add
+`tiendaIos: 'https://apps.apple.com/app/id6807141830'` and build. Each icon is a
+192 px copy of that game's store icon; if one changes its icon, copy it again
+(nothing detects a stale one).
 
 `lib/nona_config.dart` tells the package what this game is: `gameId:
 'minesweeper'` (Firestore namespace `users/{uid}/apps/minesweeper` — **never

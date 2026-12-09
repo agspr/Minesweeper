@@ -35,12 +35,14 @@ dependencies:
   juegos_senda:
     git:
       url: https://github.com/agspr/juegos-senda.git
-      # 0.89.3 = 0.89.2 + Haptics que se traga una vibración rechazada
-      # (7-12-2026, CINCO-2Z); la 0.89.2 = 0.89.1 + «este dispositivo» en vez
-      # de «este teléfono» (23-11-2026). Parches sobre la misma línea a
-      # propósito: la 0.90.x trae cambios de anuncios que Minesweeper no ha
-      # probado.
-      ref: package-v0.89.3
+      # 0.89.4 = 0.89.3 + en «Otros Juegos Senda» el nombre se encoge en vez
+      # de cortarse (9-12-2026: al añadir Minigrama, a 360 pt y en español
+      # salía «Minigra…»); la 0.89.3 = 0.89.2 + Haptics que se traga una
+      # vibración rechazada (7-12-2026, CINCO-2Z); la 0.89.2 = 0.89.1 + «este
+      # dispositivo» en vez de «este teléfono» (23-11-2026). Parches sobre la
+      # misma línea a propósito: la 0.90.x trae cambios de anuncios que
+      # Minesweeper no ha probado.
+      ref: package-v0.89.4
       path: package
 
   # Firebase Core se declara aquí porque main() lo inicializa; el resto de la

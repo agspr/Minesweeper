@@ -6,6 +6,8 @@
 /// cuenta rachas, terminados y fallos por día. La página se siente la misma.
 library;
 
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 import 'package:juegos_senda/juegos_senda.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -235,7 +237,9 @@ class _SettingsTabState extends State<SettingsTab> {
         showBlocked: widget.friends.blocked.isNotEmpty,
         consent: widget.consent,
         resenas: widget.resenas,
-        otrosJuegos: kOtrosJuegosDeNona,
+        // En un iPhone, solo los que ya están en el App Store (Minigrama, el
+        // 9-12-2026, solo en Play): ver `otrosJuegosPara`.
+        otrosJuegos: otrosJuegosPara(ios: Platform.isIOS),
         aboutTitle: l.aboutNona,
         aboutSubtitle: l.aboutSubtitle,
         onAbout: () => Navigator.of(context).push(
