@@ -260,6 +260,27 @@
         "sha256": "d45e212c37b63aedb046c8d0bce2cfbfc76ea63be206159a570c932d1f44442e"
       },
       "tienda": "Play pruebas internas, 5-12-2026 · Play producción (enviada a revisión, despliegue completo), 5-12-2026 · App Store Connect (TestFlight, VALID), 6-12-2026"
+    },
+    "18": {
+      "version": "1.0.0",
+      "fecha": "2026-12-09",
+      "commit": "252bede9c9fed5997c5182f83f1aed880cf04975",
+      "arbol_limpio": true,
+      "aab": {
+        "fichero": "minesweeper-1.0.0-18.aab",
+        "bytes": 67790469,
+        "sha256": "5b65798635e11df4a64fee211efc00cdf404553190a26be87d93e74ac59fcaaa"
+      },
+      "ipa": {
+        "fichero": "minesweeper-1.0.0-18.ipa",
+        "bytes": 53717270,
+        "sha256": "c9f0cec2edbdca48f5811e7927b1c5dbef3b1462ff90b3f5b9e0c4ec90af01ae"
+      },
+      "simbolos": {
+        "fichero": "minesweeper-1.0.0-18-simbolos.zip",
+        "bytes": 7944232,
+        "sha256": "23c58623eb59d99aff82fb13a57e0ae7213bf0e889825178fb8e680404bcf989"
+      }
     }
   },
   "paquete_android": "com.sendallc.minesweeper",
