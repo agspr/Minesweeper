@@ -20,7 +20,10 @@ publish_to: 'none'
 # La 18 (9-12-2026), también 1.0.0: Minigrama en «Otros Juegos Senda» (solo en
 # Android, hasta que salga en el App Store), el paquete 0.89.4 (nombres sin
 # cortar ahí, y vibraciones rechazadas en silencio) y el permiso VIBRATE.
-version: 1.0.0+18
+#
+# La 19 (10-12-2026), también 1.0.0: El Colgado en «Otros Juegos Senda» (solo
+# en Android, hasta que salga en el App Store).
+version: 1.0.0+19
 
 environment:
   sdk: ^3.13.0
