@@ -15,8 +15,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers.dart';
 
-/// **Minigrama en «Otros Juegos Senda»** (André, 9-12-2026: «make sure you use
-/// the new Minigrama app icon»). Ya está en Play; en el App Store, todavía no.
+/// **Minigrama y El Colgado en «Otros Juegos Senda»** (André, 9-12-2026: «make
+/// sure you use the new Minigrama app icon»; 10-12-2026, El Colgado). Los dos
+/// están ya en Play; en el App Store, todavía no.
 ///
 /// Lo que se vigila es lo que es de Buscaminas y no del paquete: que en iOS no
 /// se anuncie lo que ahí no se puede descargar, que la lista se le PASE a la
@@ -25,19 +26,24 @@ import 'helpers.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  SendaJuegoDeLaFamilia minigrama(List<SendaJuegoDeLaFamilia> l) =>
-      l.firstWhere((j) => j.nombre == 'Minigrama');
+  SendaJuegoDeLaFamilia llamado(String nombre) =>
+      otrosJuegosPara(ios: false).firstWhere((j) => j.nombre == nombre);
 
   group('la lista', () {
-    test('en Android salen CINCO, Nona y Minigrama, en ese orden', () {
-      expect(otrosJuegosPara(ios: false).map((j) => j.nombre), [
-        'CINCO',
-        'Nona',
-        'Minigrama',
-      ]);
-    });
+    test(
+      'en Android salen CINCO, Nona, Minigrama y El Colgado, en ese orden',
+      () {
+        expect(otrosJuegosPara(ios: false).map((j) => j.nombre), [
+          'CINCO',
+          'Nona',
+          'Minigrama',
+          'El Colgado',
+        ]);
+      },
+    );
 
-    test('en iOS, Minigrama no sale mientras no tenga ficha del App Store', () {
+    test('en iOS, Minigrama y El Colgado no salen mientras no tengan ficha '
+        'del App Store', () {
       // Sin ficha, su fila no tendría botón ni toque: anunciaría algo que ahí
       // no se puede conseguir. CINCO y Nona, que la tienen, siguen.
       final l = otrosJuegosPara(ios: true);
@@ -59,10 +65,10 @@ void main() {
       );
     });
 
+    // En las pruebas `Platform.isIOS` es falso, así que `ficha` es la de Play.
     test('Minigrama abre su ficha de Play, con su paquete de antes', () {
-      // `crucimini`, no «minigrama»: el nombre con el que se publicó. En las
-      // pruebas `Platform.isIOS` es falso, así que `ficha` es la de Play.
-      final j = minigrama(otrosJuegosPara(ios: false));
+      // `crucimini`, no «minigrama»: el nombre con el que se publicó.
+      final j = llamado('Minigrama');
       expect(j.id, 'crucimini');
       expect(
         j.ficha,
@@ -72,10 +78,26 @@ void main() {
       );
     });
 
-    test('su lema, y en inglés avisa de que es en español', () {
-      final j = minigrama(otrosJuegosPara(ios: false));
-      expect(j.lemaEn(const Locale('es')), 'Crucigrama del día');
-      expect(j.lemaEn(const Locale('en')), contains('Spanish'));
+    test('El Colgado abre su ficha de Play, la que dio André', () {
+      final j = llamado('El Colgado');
+      expect(j.id, 'elcolgado');
+      expect(
+        j.ficha,
+        Uri.parse(
+          'https://play.google.com/store/apps/details?id=com.sendallc.elcolgado',
+        ),
+      );
+    });
+
+    test('sus lemas, y en inglés avisan de que son en español', () {
+      // Los dos juegos son SOLO en español: quien juega a Minesweeper en
+      // inglés tiene que saberlo antes de descargarlos.
+      final mini = llamado('Minigrama');
+      expect(mini.lemaEn(const Locale('es')), 'Crucigrama del día');
+      expect(mini.lemaEn(const Locale('en')), contains('Spanish'));
+      final colgado = llamado('El Colgado');
+      expect(colgado.lemaEn(const Locale('es')), 'Ahorcado del día');
+      expect(colgado.lemaEn(const Locale('en')), contains('Spanish'));
     });
 
     test('el icono de cada juego está en el binario, a 192 px', () async {
@@ -139,12 +161,12 @@ void main() {
     // partir de ahí se corta con «…». La pantalla del paquete topa la letra
     // por abajo en ×1,32 (`SendaTextScale`), así que en un teléfono de 360 pt
     // al lema le queda poco sitio: «Daily crossword in Spanish» es el más
-    // largo de los tres.
+    // largo. Y «El Colgado», con su espacio, el nombre más largo.
     for (final locale in const [Locale('es'), Locale('en')]) {
       for (final ancho in const [360.0, 375.0, 393.0]) {
         testWidgets(
-          '${locale.languageCode}, a $ancho pt: sale Minigrama, y cada lema '
-          'entero y partido entre palabras',
+          '${locale.languageCode}, a $ancho pt: salen Minigrama y El Colgado, '
+          'y cada nombre y lema enteros',
           (tester) async {
             tester.view.physicalSize = Size(ancho * 3, 2400);
             tester.view.devicePixelRatio = 3;
@@ -153,7 +175,16 @@ void main() {
 
             for (final j in kOtrosJuegosDeNona) {
               final lema = j.lemaEn(locale);
-              await tester.scrollUntilVisible(find.text(lema), 200);
+              // Si su fila ya está construida, se trae a la vista esté arriba o
+              // abajo; si no, se baja hasta ella. Solo bajando (como estaba)
+              // fallaba al añadir El Colgado: traer la fila de CINCO dejaba la
+              // de Nona construida pero por encima de la pantalla.
+              final construida = find.text(lema, skipOffstage: false);
+              if (construida.evaluate().isEmpty) {
+                await tester.scrollUntilVisible(find.text(lema), 200);
+              }
+              await tester.ensureVisible(construida);
+              await tester.pumpAndSettle();
               final p = tester.renderObject<RenderParagraph>(find.text(lema));
               expect(
                 p.text.style?.fontFamily,
@@ -204,6 +235,7 @@ void main() {
               );
             }
             expect(find.text('Minigrama'), findsOneWidget);
+            expect(find.text('El Colgado'), findsOneWidget);
           },
         );
       }

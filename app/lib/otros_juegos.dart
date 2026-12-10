@@ -49,6 +49,25 @@ const List<SendaJuegoDeLaFamilia> kOtrosJuegosDeNona = [
     icono: 'assets/juegos/minigrama.png',
     paqueteAndroid: 'com.sendallc.crucimini',
   ),
+  // El Colgado: en Play el 10-12-2026 (su ficha ya es pública); en el App
+  // Store todavía no (`apps.apple.com/app/id6841481895` da 404 ese día).
+  //
+  // **Sin `tiendaIos`**, por lo mismo que Minigrama. El día que salga:
+  // `tiendaIos: 'https://apps.apple.com/app/id6841481895'` y sacar build.
+  //
+  // El lema es el de su nombre de tienda («El Colgado - Ahorcado del día»), y
+  // sin artículo, como el de Minigrama. Es solo en español, así que en inglés
+  // lo dice, igual que Minigrama.
+  //
+  // El icono, el de su ficha (`El Colgado/store/icons/store-1024-cuadrado.png`,
+  // el mismo que su icono de iOS) reducido a 192.
+  SendaJuegoDeLaFamilia(
+    id: 'elcolgado',
+    nombre: 'El Colgado',
+    lema: {'es': 'Ahorcado del día', 'en': 'Daily hangman in Spanish'},
+    icono: 'assets/juegos/elcolgado.png',
+    paqueteAndroid: 'com.sendallc.elcolgado',
+  ),
 ];
 
 /// Los de [kOtrosJuegosDeNona] que se pueden descargar en este teléfono: en un
