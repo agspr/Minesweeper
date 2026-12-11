@@ -4,15 +4,16 @@ Daily minesweeper by SENDA LLC, part of the **Juegos Senda** family (alongside
 CINCO, Nona and Minigrama). Flutter, iOS + Android. Bundle id and package
 `com.sendallc.minesweeper`; App Store ID `6830734481`. The name is
 **Buscaminas** in Spanish (home screen, store listings) and **Minesweeper** in
-English. Current version: `1.0.0+19` (2026-12-10: El Colgado in «Otros Juegos
-Senda») — **sent for review in Play production** on 2026-12-10 (full rollout;
-managed publishing is off, so it goes live by itself once approved). Until then
-build 18 (Minigrama there, package 0.89.4) is the one live on Google Play
-(since 2026-12-09, approved the same day). App Store: version 1.0.0 was submitted with build 16 on 2026-11-25
+English. Current version: `1.0.0+20` (2026-12-11: Flutter 3.47.9 and Firestore
+updated for the compromised eMudhra CA, no code changes) — **sent for review in
+Play production** on 2026-12-11 (full rollout; managed publishing is off, so it
+goes live by itself once approved). Until then build 19 (El Colgado in «Otros
+Juegos Senda») is the one live on Google Play (since 2026-12-10, approved the
+same day). App Store: version 1.0.0 was submitted with build 16 on 2026-11-25
 and **rejected**; it is to be resubmitted with **build 17** (on App Store
-Connect, VALID) once André's recording exists — see State below. IPAs 18 and
-19 are archived, not uploaded. The «Hay una versión nueva» number
-(`publicar-version.js`, docs/CONSTRUIR.md) has not been published for 17–19.
+Connect, VALID) once André's recording exists — see State below. IPAs 18–20
+are archived, not uploaded. The «Hay una versión nueva» number
+(`publicar-version.js`, docs/CONSTRUIR.md) has not been published for 17–20.
 
 Written 2026-11-23, updated 2026-11-24. If this feels stale, check `git log -5`,
 `LAUNCH_AUDIT.md` and `legal/PENDIENTE.md` before trusting anything below.

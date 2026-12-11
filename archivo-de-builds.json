@@ -281,7 +281,7 @@
         "bytes": 7944232,
         "sha256": "23c58623eb59d99aff82fb13a57e0ae7213bf0e889825178fb8e680404bcf989"
       },
-      "tienda": "Play pruebas internas, 9-12-2026 · Play producción, en vivo 9-12-2026 (sustituida por la 19 al aprobarse)"
+      "tienda": "Play pruebas internas, 9-12-2026 · Play producción, en vivo 9-12-2026 (sustituida por la 19 el 10-12-2026)"
     },
     "19": {
       "version": "1.0.0",
@@ -303,7 +303,7 @@
         "bytes": 7944238,
         "sha256": "f9973047fdc56ceefd4f05c227fd96c792222f5a96564f19f856ecb6149ef975"
       },
-      "tienda": "Play pruebas internas, 10-12-2026 · Play producción (enviada a revisión, despliegue completo), 10-12-2026"
+      "tienda": "Play pruebas internas, 10-12-2026 · Play producción, en vivo 10-12-2026 (sustituida por la 20 al aprobarse)"
     },
     "20": {
       "version": "1.0.0",
@@ -324,7 +324,8 @@
         "fichero": "minesweeper-1.0.0-20-simbolos.zip",
         "bytes": 8604545,
         "sha256": "3e01780c6d64ff2ee811c4a43ae779e7160ec789e26c6376c57ad513060edc8d"
-      }
+      },
+      "tienda": "Play pruebas internas, 11-12-2026 · Play producción (enviada a revisión, despliegue completo), 11-12-2026"
     }
   },
   "paquete_android": "com.sendallc.minesweeper",
