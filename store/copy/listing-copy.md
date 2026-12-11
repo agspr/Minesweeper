@@ -62,7 +62,8 @@ Buscaminas forma parte de Juegos Senda (junto a CINCO y Nona). Tu @usuario, tu a
 SIN TRUCOS
 • Sin barras de energía, sin esperas y sin pagar para ganar.
 • Una única compra opcional: quitar los anuncios para siempre.
-• Cuatro paletas de color expresivas (Cobalto, Menta, Lavanda y Coral), en español y en inglés.
+• Cuatro paletas de color expresivas: Cobalto, Menta, Lavanda y Coral.
+• Todo el juego está disponible en español y en inglés.
 
 Hecho por SENDA LLC en Puerto Rico.
 
@@ -124,7 +125,8 @@ Prefer not to sign up? Play right away: both the daily challenge and full practi
 NO TRICKS
 • No energy bars, no wait timers, and no pay-to-win mechanics.
 • One optional one-time purchase: remove ads forever.
-• Four expressive color themes (Cobalt, Mint, Lavender, and Coral), in English and Spanish.
+• Four expressive color themes: Cobalt, Mint, Lavender, and Coral.
+• The whole game is available in English and Spanish.
 
 Made by SENDA LLC in Puerto Rico.
 
