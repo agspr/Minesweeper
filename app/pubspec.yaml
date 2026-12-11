@@ -23,7 +23,11 @@ publish_to: 'none'
 #
 # La 19 (10-12-2026), también 1.0.0: El Colgado en «Otros Juegos Senda» (solo
 # en Android, hasta que salga en el App Store).
-version: 1.0.0+19
+#
+# La 20 (11-12-2026), también 1.0.0: recompilada con Flutter 3.47.9 / Dart
+# 3.13.7 y con Firebase como Nona (Firestore 6.10.2; en iOS,
+# FirebaseFirestore 12.19.3) por el aviso de la CA intermedia de eMudhra.
+version: 1.0.0+20
 
 environment:
   sdk: ^3.13.0
