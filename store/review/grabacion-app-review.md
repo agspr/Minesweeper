@@ -10,7 +10,10 @@ guardadas en App Store Connect el 26-11).
 ## Antes de grabar
 
 1. **iPhone al día**: Ajustes › General › Actualización de software.
-2. **Build 17 desde TestFlight**, la que se reenvía (subida el 6-12-2026).
+2. **Build 20 desde TestFlight**, la que se reenvía (subida el 11-12-2026;
+   no la 17: la 20 lleva el arreglo de la CA de eMudhra, y una vez aprobada
+   la 1.0.0 una build 1.0.0 ya no podría ir como actualización). Si TestFlight
+   ofrece varias, elige la **20**.
    La app no tiene todavía ningún grupo de TestFlight: en App Store Connect ›
    TestFlight › Pruebas internas, crea uno y añádete. En TestFlight la compra va por
    el entorno de pruebas de Apple: **no cobra**.

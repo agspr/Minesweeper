@@ -10,8 +10,10 @@ Play production** on 2026-12-11 (full rollout; managed publishing is off, so it
 goes live by itself once approved). Until then build 19 (El Colgado in «Otros
 Juegos Senda») is the one live on Google Play (since 2026-12-10, approved the
 same day). App Store: version 1.0.0 was submitted with build 16 on 2026-11-25
-and **rejected**; it is to be resubmitted with **build 17** (on App Store
-Connect, VALID) once André's recording exists — see State below. IPAs 18–20
+and **rejected**; it is to be resubmitted with **build 20** (uploaded to App
+Store Connect 2026-12-11; chosen over 17 for the eMudhra fix, and because once
+1.0.0 is approved a 1.0.0 build can no longer go out as an update) once
+André's recording, made on build 20, exists — see State below. IPAs 18 and 19
 are archived, not uploaded. The «Hay una versión nueva» number
 (`publicar-version.js`, docs/CONSTRUIR.md) has not been published for 17–20.
 
