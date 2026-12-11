@@ -1,7 +1,7 @@
 # Política de Privacidad de Buscaminas (Minesweeper)
 
 **Vigente desde:** 23 de noviembre de 2026
-**Última actualización:** 23 de noviembre de 2026
+**Última actualización:** 11 de diciembre de 2026
 
 ---
 
@@ -236,6 +236,13 @@ de pantalla completa entre partidas. Para servirlos, AdMob recibe el
 **identificador de publicidad de tu dispositivo** (IDFA en iOS, AAID en
 Android), tu **dirección IP** y eventos del anuncio (si se mostró, si lo
 tocaste).
+
+Con la dirección IP, Google puede **estimar tu ubicación aproximada** (por
+ejemplo, tu ciudad o región); la App no pide la ubicación de tu teléfono. El
+software de anuncios de Google recoge además **cómo usas la App** (por ejemplo,
+cuándo la abres y qué tocas) y **datos de diagnóstico** (fallos y rendimiento).
+Recoge y comparte todos estos datos para publicidad, analítica y prevención del
+fraude.
 
 Antes de solicitar el primer anuncio ejecutamos dos comprobaciones de
 consentimiento, en este orden:

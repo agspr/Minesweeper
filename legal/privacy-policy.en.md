@@ -1,7 +1,7 @@
 # Minesweeper Privacy Policy
 
 **Effective:** November 23, 2026
-**Last updated:** November 23, 2026
+**Last updated:** December 11, 2026
 
 ---
 
@@ -236,6 +236,13 @@ Minesweeper is free and shows **Google AdMob** ads, as a banner and as a full-sc
 ad between games. To serve them, AdMob receives your **device's advertising
 identifier** (IDFA on iOS, AAID on Android), your **IP address** and ad events
 (whether it was shown, whether you tapped it).
+
+From your IP address, Google can **estimate your approximate location** (for
+example, your city or region); the App does not ask for your phone's location.
+Google's ad software also collects **how you use the App** (for example, when
+you open it and what you tap) and **diagnostic data** (crashes and
+performance). It collects and shares all of this data for advertising, analytics
+and fraud prevention.
 
 Before requesting the first ad we run two consent checks, in this order:
 
