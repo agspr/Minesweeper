@@ -55,7 +55,7 @@ JUEGA CON TUS AMIGOS
 • Comparte tu resultado diario sin destripar el tablero.
 
 UNA CUENTA PARA TODA LA FAMILIA
-Buscaminas forma parte de Juegos Senda (junto a CINCO y Nona). Tu @usuario, tu avatar y tu lista de amigos son los mismos en todos los juegos de la familia, y tu progreso te sigue si cambias de teléfono o tablet.
+Buscaminas forma parte de Juegos Senda (junto a CINCO, Nona, El Colgado y Minigrama). Tu @usuario, tu avatar y tu lista de amigos son los mismos en todos los juegos de la familia, y tu progreso te sigue si cambias de teléfono o tablet.
 
 ¿Prefieres jugar sin cuenta? Entra directo: el reto diario y el modo práctica funcionan completos sin registrarse.
 
@@ -118,7 +118,7 @@ PLAY WITH FRIENDS
 • Share your spoiler-free result card in one tap.
 
 ONE ACCOUNT FOR THE WHOLE FAMILY
-Minesweeper is part of Juegos Senda (alongside CINCO and Nona). One account — your @username, avatar, and friends list — works across every game in the family, and your progress syncs seamlessly across your phone and tablet.
+Minesweeper is part of Juegos Senda (alongside CINCO, Nona, El Colgado, and Minigrama). One account — your @username, avatar, and friends list — works across every game in the family, and your progress syncs seamlessly across your phone and tablet.
 
 Prefer not to sign up? Play right away: both the daily challenge and full practice mode work without an account.
 

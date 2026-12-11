@@ -1993,3 +1993,11 @@ ficheros** (portada, página de descarga, icono y QR):
   en esa página, botón del App Store en lugar del «pronto», y el badge de la tarjeta en lugar del letrero. No hace falta
   QR nuevo.
 - Nada que cambiar en la app. Las páginas legales no se tocan.
+
+## 11-12-2026 — Play: la seguridad de los datos declara lo que recoge el SDK de anuncios
+
+Enviado a revisión el 11-12-2026 (agente de fichas). Google dice que el SDK de
+AdMob recoge **y comparte** IP (cuenta como ubicación aproximada), interacciones,
+diagnósticos (incluidos fallos) e identificadores del dispositivo, para
+publicidad, analítica y prevención de fraude. La declaración completa está en
+`store/play-data-safety.csv`. Si se añade o quita un SDK, hay que actualizarla.
