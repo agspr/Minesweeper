@@ -241,6 +241,14 @@ void main() {
       expect(src(), contains('destacar: destacar'));
     });
 
+    test('y sabe cómo se llaman este juego y los otros', () {
+      // Sin ellos la pantalla no dice «Desde CINCO» en una solicitud de otro
+      // juego, ni «@x aún no tiene …» al aceptar a quien no tiene este: el
+      // paquete no nombra juegos (11-12-2026, paquete 0.89.5).
+      expect(src(), contains('nombreDelJuego: L.of(contexto).appName'));
+      expect(src(), contains('otrosJuegos: kOtrosJuegosDeNona'));
+    });
+
     test('y Amigos se construye en UN solo sitio', () {
       // La abren dos caminos: el icono de persona y el toque del aviso. Con dos
       // copias de la construcción, la que se toca a mano queda bien y la del

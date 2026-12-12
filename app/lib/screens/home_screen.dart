@@ -18,6 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../nona_config.dart';
+import '../otros_juegos.dart';
 import 'settings_tab.dart';
 import '../services/progress_controller.dart';
 import '../services/theme_controller.dart';
@@ -302,7 +303,7 @@ class _HomeScreenState extends State<HomeScreen>
   /// aviso llevaría meses abriendo otra cosa sin que nadie lo note.
   Route<void> _rutaDeAmigos({String? destacar}) => MaterialPageRoute<void>(
     fullscreenDialog: true,
-    builder: (_) => SendaFriendsScreen(
+    builder: (contexto) => SendaFriendsScreen(
       friends: widget.friends,
       gameId: nonaGameId,
       notifications: widget.notifications,
@@ -311,6 +312,10 @@ class _HomeScreenState extends State<HomeScreen>
       // envía nada promete algo que no cumple.
       invitesEnabled: kInvitesEnabled,
       destacar: destacar,
+      // «Desde CINCO» en una solicitud de otro juego, y «@x aún no tiene …»
+      // al aceptar a quien no tiene este (paquete 0.89.5, 11-12-2026).
+      nombreDelJuego: L.of(contexto).appName,
+      otrosJuegos: kOtrosJuegosDeNona,
     ),
   );
 
