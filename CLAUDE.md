@@ -143,6 +143,15 @@ from `main` and verified byte-for-byte on 2026-11-23.
 Crash reporting: Firebase Crashlytics + Sentry project **`minesweeper`** (org
 `senda-6q`) from build 16 on; builds ≤ 15 reported to the `nona` project.
 
+Analytics: GA4 property `549310913` (shared with the family), events
+`diaria_terminada` and `practica_terminada` (no user id, by design). **Exported
+to BigQuery only since 2026-12-14** (Analytics → `analytics_549310913`,
+Crashlytics sessions → `firebase_sessions.com_sendallc_minesweeper_*`; turned on
+at André's request): earlier days exist only in the GA4 UI (Explore → User
+explorer). The nightly Juegos Senda report picks the tables up by bundle id with
+no code change. GA4 misses some devices (@lrtb86 never shows up), so per-day
+player counts from it are a floor; account dailies in Firestore are exact.
+
 ## Key conventions
 
 - **Commit and push after every change — a standing rule for every Senda app**
