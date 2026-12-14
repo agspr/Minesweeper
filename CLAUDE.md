@@ -149,8 +149,12 @@ to BigQuery only since 2026-12-14** (Analytics → `analytics_549310913`,
 Crashlytics sessions → `firebase_sessions.com_sendallc_minesweeper_*`; turned on
 at André's request): earlier days exist only in the GA4 UI (Explore → User
 explorer). The nightly Juegos Senda report picks the tables up by bundle id with
-no code change. GA4 misses some devices (@lrtb86 never shows up), so per-day
-player counts from it are a floor; account dailies in Firestore are exact.
+no code change. Practice games are never in Firestore, account or not, so a
+device with only practice in GA4 is not a guest by that alone: match it to an
+account by the time of its `diaria_terminada` against the day doc's
+`createTime` (same second; that is how the 2026-12-13 practice marathon in
+Cary, NC turned out to be @lrtb86, signed in). The User explorer's «Top
+Events» box lists only five event types, so a single daily never shows there.
 
 ## Key conventions
 
