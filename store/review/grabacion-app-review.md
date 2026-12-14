@@ -14,9 +14,13 @@ guardadas en App Store Connect el 26-11).
    no la 17: la 20 lleva el arreglo de la CA de eMudhra, y una vez aprobada
    la 1.0.0 una build 1.0.0 ya no podría ir como actualización). Si TestFlight
    ofrece varias, elige la **20**.
-   La app no tiene todavía ningún grupo de TestFlight: en App Store Connect ›
-   TestFlight › Pruebas internas, crea uno y añádete. En TestFlight la compra va por
-   el entorno de pruebas de Apple: **no cobra**.
+   Llega por el grupo **externo** «Grabación App Review» (13-12-2026): el
+   correo invitado no es del equipo de App Store Connect (solo lo es el
+   titular), así que no puede ser probador interno, y uno externo necesita que
+   Apple apruebe la build para TestFlight (enviada el 13-12; suele tardar unas
+   horas). La invitación llega por correo sola al aprobarse: ábrela en el
+   iPhone e instala desde TestFlight. En TestFlight la compra va por el
+   entorno de pruebas de Apple: **no cobra**.
 3. **Una cuenta de usar y tirar, nunca la tuya.** El borrado de la grabación
    es «Eliminar todo»: borra la cuenta de Juegos Senda entera, en todos los
    juegos. Con Iniciar sesión con Apple tu Apple ID ya es tu cuenta de la
