@@ -10,10 +10,10 @@ Play production** on 2026-12-11 (full rollout; managed publishing is off, so it
 goes live by itself once approved). Until then build 19 (El Colgado in «Otros
 Juegos Senda») is the one live on Google Play (since 2026-12-10, approved the
 same day). App Store: version 1.0.0 was submitted with build 16 on 2026-11-25
-and **rejected**; it is to be resubmitted with **build 20** (uploaded to App
-Store Connect 2026-12-11; chosen over 17 for the eMudhra fix, and because once
-1.0.0 is approved a 1.0.0 build can no longer go out as an update) once
-André's recording, made on build 20, exists — see State below. IPAs 18 and 19
+and **rejected**; **resubmitted with build 20 on 2026-12-15** (Waiting for
+Review, with Remove Ads; build 20 was uploaded 2026-12-11 and chosen over 17
+for the eMudhra fix, and because once 1.0.0 is approved a 1.0.0 build can no
+longer go out as an update) — see State below. IPAs 18 and 19
 are archived, not uploaded. The «Hay una versión nueva» number
 (`publicar-version.js`, docs/CONSTRUIR.md) has not been published for 17–20.
 
@@ -212,10 +212,13 @@ Events» box lists only five event types, so a single daily never shows there.
   App Review Information by API, build 20 put on 1.0.0 in place of 16, and
   the three demo friends (@ana_rivera, @luis_mendez, @marta_ortiz) deleted
   with `amigos_demo.py --borrar` (their @aistudio747 was already gone, deleted
-  by El Colgado's recording on 12-13). Left: reply to Apple's message in
-  App Store Connect (web only; no reply box once resubmitted), the same text
-  in Notes, «Update Review» on the version page, then resubmit with Remove
-  Ads. Build 15 is also on
+  by El Colgado's recording on 12-13). Then, at André's go: the six answers
+  put in Notes by API (identical to `notas-app-review-en.txt`), the reply to
+  Apple's message sent in App Store Connect (web only, 3,945 of its 4,000
+  characters: one intro line plus the same answers), «Update Review» on the
+  version page (moved the rejected item to Ready for Review at once), and
+  «Resubmit to App Review»: **Waiting for Review since 2026-12-15 14:05**,
+  1.0.0 (20) + Remove Ads, same submission `a51436bb`. Build 15 is also on
   both (export compliance answered by hand, exempt).
 - App Store Connect, filled through the API: version **1.0.0** (was "1.0", which
   a 1.0.0 build can't attach to), en-US + es-MX name/subtitle/privacy URL,
@@ -265,7 +268,8 @@ Events» box lists only five event types, so a single daily never shows there.
     account declares non-trader, which is why EEA/UK are off on the App
     Store.) Play setup: 12 of 12.
   - Sent for review in both stores on 2026-11-25 (André asked this session
-    to do it). Play approved: live 2026-11-26. App Store: rejected, pending.
+    to do it). Play approved: live 2026-11-26. App Store: rejected
+    2026-11-26, resubmitted with build 20 on 2026-12-15.
   App Store "App Compliance" lists China-mainland items as missing info; Nona
   has the same and leaves them.
 - Social screenshot done (iPhone, es + en) with a test account and
