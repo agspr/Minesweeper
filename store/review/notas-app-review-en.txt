@@ -1,7 +1,7 @@
 Minesweeper — Daily Logic (Buscaminas in Spanish), by SENDA LLC, Puerto Rico.
 
 1. SCREEN RECORDING
-Attached to this submission (App Review Information > Attachment). Recorded on a physical iPhone with the latest iOS, starting at app launch: guest play of the daily board and practice, Sign in with Apple, the Social tab, Report and Block on another player, buying and restoring "Remove ads" (sandbox), and the account deletion flow.
+Attached to this submission (App Review Information > Attachment): this build, 1.0.0 (20), from TestFlight on a physical iPhone running the latest iOS. It starts at launch and shows: "Play without an account" and the tracking prompt; the daily board and a practice board as a guest; signing in with Google (a test account); the Social tab, where a friend is reported and blocked, and the Blocked list in More; buying "Remove ads" in the sandbox (the app then shows "Ads removed"); and deleting the account in the app (Edit profile > Delete account > "Delete everything"), ending on "Your Juegos Senda account has been deleted".
 
 2. PURPOSE AND AUDIENCE
 A daily logic puzzle. Every day there is one new minesweeper board, the same for every player, and every board is solvable by deduction alone from a marked safe starting cell: no guessing. Difficulty follows the weekday (easy Mon/Wed/Fri, medium Tue/Thu, hard on weekends). It is for teens and adults (13+) who like short puzzles: a 2-5 minute daily habit, a streak to keep, unlimited practice, and an optional friendly comparison with friends.

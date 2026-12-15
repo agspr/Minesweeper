@@ -205,12 +205,17 @@ Events» box lists only five event types, so a single daily never shows there.
   account deletion, report/block, the purchase) plus written answers. The
   answers are in the review notes (`store/review/notas-app-review-en.txt`,
   saved 2026-11-26); the recording is André's, guided by
-  `store/review/grabacion-app-review.md`. Then: attach the video, clean up
-  the demo friends, resubmit with Remove Ads. **Demo friends are seeded in
-  production right now** (2026-11-26, @ana_rivera, @luis_mendez,
-  @marta_ortiz, friends of the test account @aistudio747): run
-  `tools/amigos_demo.py --borrar <uid of @aistudio747>` once the video
-  exists. Build 15 is also on
+  `store/review/grabacion-app-review.md`. **Recorded 2026-12-15 on build 20**
+  (TestFlight, 3 min 43 s, every step checked frame by frame; the friend
+  reported and blocked was André's own @ags_pr, from a new throwaway Google
+  account that the video then deleted). The same day: the video attached to
+  App Review Information by API, build 20 put on 1.0.0 in place of 16, and
+  the three demo friends (@ana_rivera, @luis_mendez, @marta_ortiz) deleted
+  with `amigos_demo.py --borrar` (their @aistudio747 was already gone, deleted
+  by El Colgado's recording on 12-13). Left: reply to Apple's message in
+  App Store Connect (web only; no reply box once resubmitted), the same text
+  in Notes, «Update Review» on the version page, then resubmit with Remove
+  Ads. Build 15 is also on
   both (export compliance answered by hand, exempt).
 - App Store Connect, filled through the API: version **1.0.0** (was "1.0", which
   a 1.0.0 build can't attach to), en-US + es-MX name/subtitle/privacy URL,
