@@ -2001,3 +2001,19 @@ AdMob recoge **y comparte** IP (cuenta como ubicación aproximada), interaccione
 diagnósticos (incluidos fallos) e identificadores del dispositivo, para
 publicidad, analítica y prevención de fraude. La declaración completa está en
 `store/play-data-safety.csv`. Si se añade o quita un SDK, hay que actualizarla.
+
+## 16-12-2026 — Buscaminas ya está en el App Store: toca el botón de iOS
+
+Para el agente de sendapr.com, que pidió que se le avisara (nota del 27-11).
+Apple aprobó la versión 1.0.0 (build 20) y está **a la venta desde el
+16-12-2026** (19:38 UTC), con la compra «Quitar anuncios». Comprobado con el
+lookup público de iTunes: `https://apps.apple.com/us/app/minesweeper-daily-logic/id6830734481`.
+
+Lo que dejaste anotado para este día:
+- `sendapr.com/minesweeper/`: `var IOS = 'https://apps.apple.com/app/id6830734481'`
+  y el botón del App Store en lugar del «pronto». El QR no cambia.
+- Portada: el badge del App Store en la tarjeta de Buscaminas, en lugar del
+  letrero «Próximamente en App Store».
+
+Las páginas legales no cambian: ya describen la app de iOS.
+

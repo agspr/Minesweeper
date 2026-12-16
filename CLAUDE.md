@@ -5,15 +5,15 @@ CINCO, Nona and Minigrama). Flutter, iOS + Android. Bundle id and package
 `com.sendallc.minesweeper`; App Store ID `6830734481`. The name is
 **Buscaminas** in Spanish (home screen, store listings) and **Minesweeper** in
 English. Current version: `1.0.0+20` (2026-12-11: Flutter 3.47.9 and Firestore
-updated for the compromised eMudhra CA, no code changes) — **sent for review in
-Play production** on 2026-12-11 (full rollout; managed publishing is off, so it
-goes live by itself once approved). Until then build 19 (El Colgado in «Otros
-Juegos Senda») is the one live on Google Play (since 2026-12-10, approved the
-same day). App Store: version 1.0.0 was submitted with build 16 on 2026-11-25
-and **rejected**; **resubmitted with build 20 on 2026-12-15** (Waiting for
-Review, with Remove Ads; build 20 was uploaded 2026-12-11 and chosen over 17
-for the eMudhra fix, and because once 1.0.0 is approved a 1.0.0 build can no
-longer go out as an update) — see State below. IPAs 18 and 19
+updated for the compromised eMudhra CA, no code changes), **live in both
+stores**: Google Play production (full rollout, `completed`, checked
+2026-12-16) and the **App Store since 2026-12-16** (released 19:38 UTC, 3:38 PM
+in Puerto Rico; Remove Ads approved with it). The App Store road: version 1.0.0
+was submitted with build 16 on 2026-11-25, **rejected** (2.1 Information
+Needed), and resubmitted with build 20 on 2026-12-15 — see State below. Build
+20 was chosen over 17 for the eMudhra fix, and because once 1.0.0 was approved
+a 1.0.0 build could no longer go out as an update; the next App Store release
+needs a new `version:`. IPAs 18 and 19
 are archived, not uploaded. The «Hay una versión nueva» number
 (`publicar-version.js`, docs/CONSTRUIR.md) has not been published for 17–20.
 
@@ -118,7 +118,11 @@ with Nona).
 (2026-12-09) and El Colgado (2026-12-10) — the last two on Play only. **A game
 without `tiendaIos` is hidden on iPhone** (`otrosJuegosPara`); when one ships on
 the App Store, add its `tiendaIos` (Minigrama `id6807141830`, El Colgado
-`id6841481895`) and build. Each icon is a 192 px copy of that game's store icon;
+`id6841481895`) and build. The same holds the other way: CINCO, Nona,
+Minigrama and El Colgado list Minesweeper **without** `tiendaIos` (checked
+2026-12-16), so on iPhone they hide it until each adds
+`https://apps.apple.com/app/id6830734481` in its own `otros_juegos.dart` and
+ships a build. Each icon is a 192 px copy of that game's store icon;
 if one changes its icon, copy it again (nothing detects a stale one).
 
 `lib/nona_config.dart` tells the package what this game is: `gameId:
@@ -190,13 +194,14 @@ Events» box lists only five event types, so a single daily never shows there.
 - **`tools/amigos_demo.py` writes fake accounts to production** and must always
   be paired with its `--borrar` cleanup.
 
-## State as of 2026-11-24
+## State as of 2026-11-24 (App Store part updated to 2026-12-16)
 
 - Legal pages: all six live at `sendapr.com/{privacy,terms,delete-account}/minesweeper/{,en/}`
   (the Spanish delete-account page republished 2026-11-24 with «Borrar Buscaminas»).
 - AdMob: apps "Minesweeper — Daily Logic" (Android `~7005873887`, iOS
-  `~7754567513`) with their own units; **not linked to the stores yet** (the
-  app isn't public), so ad serving is limited until they are.
+  `~7754567513`) with their own units; **not linked to the stores yet**, so
+  ad serving is limited until they are. Both store listings are public since
+  2026-12-16 (Play since 11-26), so nothing stops the linking now.
 - Build 16 (2026-11-24): AAB on Play internal testing, IPA on App Store
   Connect (VALID; export compliance answered by its Info.plist) and **attached
   to version 1.0.0**, submitted with Remove Ads on 2026-11-25 and **rejected
@@ -218,7 +223,8 @@ Events» box lists only five event types, so a single daily never shows there.
   characters: one intro line plus the same answers), «Update Review» on the
   version page (moved the rejected item to Ready for Review at once), and
   «Resubmit to App Review»: **Waiting for Review since 2026-12-15 14:05**,
-  1.0.0 (20) + Remove Ads, same submission `a51436bb`. Build 15 is also on
+  1.0.0 (20) + Remove Ads, same submission `a51436bb`. **Approved and live
+  2026-12-16.** Build 15 is also on
   both (export compliance answered by hand, exempt).
 - App Store Connect, filled through the API: version **1.0.0** (was "1.0", which
   a 1.0.0 build can't attach to), en-US + es-MX name/subtitle/privacy URL,
@@ -269,7 +275,7 @@ Events» box lists only five event types, so a single daily never shows there.
     Store.) Play setup: 12 of 12.
   - Sent for review in both stores on 2026-11-25 (André asked this session
     to do it). Play approved: live 2026-11-26. App Store: rejected
-    2026-11-26, resubmitted with build 20 on 2026-12-15.
+    2026-11-26, resubmitted with build 20 on 2026-12-15, live 2026-12-16.
   App Store "App Compliance" lists China-mainland items as missing info; Nona
   has the same and leaves them.
 - Social screenshot done (iPhone, es + en) with a test account and
