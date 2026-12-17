@@ -20,6 +20,17 @@ published 2026-12-16 at André's go — the first time for Minesweeper:
 `public/versiones` had no `minesweeper` entry before, so no copy of the app
 had ever shown the notice. Android players still on 16 see it now.
 
+**Build 1.0.1 (21)** (2026-12-17, André: «upload straight to production»):
+the flag haptic made stronger after an iPhone player found it weak
+(`NonaHaptics.flag`: heavy impact on iPhone, the system's long-press click on
+Android, where Flutter's `heavyImpact` is *weaker* than `lightImpact`), and
+package 0.89.5. **Sent for review in Play production** the same day (full
+rollout, managed publishing off: live by itself once approved). App Store:
+version 1.0.1 created by API, What's New en-US/es-MX, the build-20 review
+video re-attached (a new version copies the review notes but not the
+attachment). Once each store has it live, publish 21 with
+`publicar-version.js` — at André's go, as with 20.
+
 Written 2026-11-23, updated 2026-11-24. If this feels stale, check `git log -5`,
 `LAUNCH_AUDIT.md` and `legal/PENDIENTE.md` before trusting anything below.
 
@@ -113,7 +124,8 @@ to find:
 Accounts, friendships, leaderboard, invitations, purchases, ads and the
 platform screens (Más, sign-in, account deletion) come from the `juegos_senda`
 package, pinned **by tag, never by branch** (`ref: package-v0.89.5` on `main`
-since 2026-12-11, after build 20, which carries 0.89.4). Moving
+since 2026-12-11; build 20 carries 0.89.4, build 21 is the first with
+0.89.5). Moving
 the pin pulls in everything since; the 0.90.x line changes ads, so Minesweeper
 gets patch tags on its own line when it needs a fix (0.89.2–0.89.5, shared
 with Nona).
