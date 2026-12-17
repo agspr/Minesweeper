@@ -62,6 +62,13 @@ void main() {
     throw StateError('no queda ninguna casilla tapada');
   }
 
+  int mina(SudokuBoard b) {
+    for (var i = 0; i < b.boardCellCount; i++) {
+      if (!b.isRevealed(i) && !b.isFlagged(i) && b.isMine(i)) return i;
+    }
+    throw StateError('no queda ninguna mina tapada');
+  }
+
   /// Los dos controladores, con la salida ya abierta (antes de abrirla solo
   /// responde ella, y no deja poner banderas) y la cuenta de vibraciones a
   /// cero.
@@ -135,23 +142,51 @@ void main() {
         });
       });
 
+      test(
+        'en iOS, la mina: el patrón y el zumbido, sin el golpe de bandera',
+        () async {
+          debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+          final c = await crear();
+          c.tapCellOnBoard(mina(c.board as SudokuBoard));
+
+          expect(vibraciones, [
+            'HapticFeedbackType.lightImpact', // el toque de cavar
+            'HapticFeedbackType.errorNotification',
+            'larga',
+          ]);
+        },
+      );
+
       group('en Android', () {
         setUp(
           () => debugDefaultTargetPlatformOverride = TargetPlatform.android,
         );
 
-        test('la bandera da el golpe de los botones, no el fuerte', () async {
-          // `heavyImpact` es `CONTEXT_CLICK` en Android, y en muchos teléfonos
-          // se siente MÁS flojo: ver `NonaHaptics.flag`.
+        test('la bandera da el golpe pesado, por los dos caminos', () async {
+          // En Android `heavyImpact` es `CONTEXT_CLICK`, que AOSP toca como
+          // `EFFECT_TICK`: más flojo que el golpe de los botones. El pesado
+          // de verdad es `vibrate` (`LONG_PRESS`): ver `NonaHaptics.flag`.
           final c = await crear();
-          final cell = tapada(c.board as SudokuBoard);
-          c.longPressCellOnBoard(cell);
+          c.longPressCellOnBoard(tapada(c.board as SudokuBoard));
           c.setFlagMode(true);
           c.tapCellOnBoard(tapada(c.board as SudokuBoard));
 
-          expect(cuantas('lightImpact'), 2);
-          expect(cuantas('heavyImpact'), 0);
-          expect(cuantas('selectionClick'), 0);
+          expect(vibraciones, ['larga', 'larga']);
+        });
+
+        test('pisar una mina da el golpe pesado Y DESPUÉS el doble', () async {
+          // Desde que la bandera da el golpe pesado, la mina necesita algo
+          // más. Y detrás: en Android una vibración nueva corta la que suena,
+          // así que con el doble golpe delante se sentiría solo el pesado,
+          // igual que una bandera.
+          final c = await crear();
+          c.tapCellOnBoard(mina(c.board as SudokuBoard));
+
+          expect(vibraciones, [
+            'HapticFeedbackType.lightImpact', // el toque de cavar
+            'larga',
+            'HapticFeedbackType.errorNotification',
+          ]);
         });
       });
     });

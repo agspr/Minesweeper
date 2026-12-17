@@ -274,20 +274,28 @@ void main() {
     });
 
     test(
-      'NO se pide el patrón de error: por debajo de API 30 es mudo',
+      'el zumbido de siempre, y DETRÁS el patrón de error (17-12-2026)',
       () async {
-        // `errorNotification` mapea a HapticFeedbackConstants.REJECT y solo
-        // desde API 30; el mínimo de Flutter es 24, y por debajo no hace nada
-        // sin avisar. Pedirlo aquí daría una garantía que la mitad de los
-        // teléfonos no cumple. El aviso lo sostiene `vibrate`, como siempre.
+        // Hasta el 17-12-2026 aquí se pedía solo `vibrate`. Desde que la
+        // bandera da ese mismo golpe (`NonaHaptics.flag`), el fallo lleva
+        // además `errorNotification` (REJECT, el doble golpe de AOSP). Va
+        // DETRÁS porque en Android la vibración nueva corta la que suena; y
+        // `vibrate` no se quita porque REJECT solo existe desde API 30: por
+        // debajo, es lo único que suena.
         final c = PracticeController(await SharedPreferences.getInstance());
         await c.load();
         final cell = primeraVacia(c.board!.givens);
         c.select(cell);
+        vibraciones.clear();
         c.tapDigit(otro(c.board!.solution[cell]));
 
-        expect(erroresDeSistema(), 0);
-        expect(fallos(), 1, reason: 'el zumbido de siempre no se toca');
+        expect(erroresDeSistema(), 1);
+        expect(fallos(), 1, reason: 'el zumbido de siempre no se quita');
+        expect(
+          vibraciones.indexOf('larga'),
+          lessThan(vibraciones.indexOf('HapticFeedbackType.errorNotification')),
+          reason: 'delante, el golpe pesado cortaría el doble',
+        );
       },
     );
   });

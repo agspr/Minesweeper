@@ -13,8 +13,10 @@
 /// |-----------|----------------------------------|---------------------------|
 /// | [select]  | `selectionClick`                 | mover la selección        |
 /// | [tap]     | `lightImpact`                    | cualquier BOTÓN, cavar    |
-/// | [flag]    | `heavyImpact` (iOS)              | poner o quitar bandera    |
+/// | [flag]    | `heavyImpact` iOS, `vibrate` And.| poner o quitar bandera    |
 /// | [mistake] | `errorNotification` + `vibrate`  | pisar una mina            |
+///
+/// En Android los nombres de Flutter engañan: ver [flag].
 ///
 /// El de la selección es más tenue que el de los botones a propósito: se
 /// dispara al pasear el dedo por 81 casillas buscando dónde escribir, y con el
@@ -85,16 +87,32 @@ abstract final class NonaHaptics {
   /// distinguen al tacto, y como sigue siendo UN golpe no se confunde con el
   /// patrón de [mistake].
   ///
-  /// **En Android, `lightImpact`, el golpe de [tap]**: lo que el modo Bandera
-  /// ya daba allí; la pulsación larga sube del tic (`CLOCK_TICK`) a ese golpe
-  /// (`VIRTUAL_KEY`). `heavyImpact` no, porque Flutter lo convierte en
-  /// `CONTEXT_CLICK`, y lo que se siente con cada constante lo decide el
-  /// fabricante: en muchos es MÁS flojo que `VIRTUAL_KEY`. Sin una queja desde
-  /// Android, ahí no se sube a ciegas.
+  /// **En Android, `vibrate`: el golpe pesado del sistema.** André lo probó
+  /// en Android el mismo día y allí también era flojo. Y en Android los
+  /// nombres de Flutter engañan: cada uno es una constante de
+  /// `HapticFeedbackConstants`, y AOSP (`HapticFeedbackVibrationProvider`)
+  /// les da este efecto, de más tenue a más fuerte:
+  ///
+  /// | Flutter          | constante      | efecto de AOSP          |
+  /// |------------------|----------------|-------------------------|
+  /// | `selectionClick` | `CLOCK_TICK`   | `EFFECT_TEXTURE_TICK`   |
+  /// | `heavyImpact`    | `CONTEXT_CLICK`| `EFFECT_TICK`           |
+  /// | `lightImpact`    | `VIRTUAL_KEY`  | `EFFECT_CLICK`          |
+  /// | `vibrate`        | `LONG_PRESS`   | `EFFECT_HEAVY_CLICK`    |
+  ///
+  /// Así que `heavyImpact` allí es MÁS flojo que `lightImpact`, y el único
+  /// golpe suelto por encima del de [tap] es `vibrate`. Va por
+  /// `performHapticFeedback`, como todos, así que obedece el ajuste de
+  /// respuesta táctil del teléfono. Un fabricante puede cambiar los efectos,
+  /// pero el orden de AOSP es el que copian casi todos.
+  ///
+  /// **El precio: `vibrate` era TODO lo que [mistake] daba en Android.** Con
+  /// la bandera en el mismo golpe, pisar una mina y marcar se sentirían igual;
+  /// por eso [mistake] lleva ahora en Android también el patrón de error.
   static void flag() => _vibrar(
     defaultTargetPlatform == TargetPlatform.iOS
         ? HapticFeedback.heavyImpact
-        : HapticFeedback.lightImpact,
+        : HapticFeedback.vibrate,
   );
 
   /// Fallo: el patrón de error del sistema, y encima el zumbido de alerta.
@@ -131,17 +149,31 @@ abstract final class NonaHaptics {
   /// es una línea; recuperar una sensación a la que alguien ya se acostumbró,
   /// no.
   ///
-  /// En Android `errorNotification` es `HapticFeedbackConstants.REJECT`, pero
-  /// **solo desde API 30**, y el mínimo de Flutter es 24: por debajo no hace
-  /// nada y no avisa de nada. Por eso no puede ir sola. Ahí el aviso lo sigue
-  /// sosteniendo `vibrate`, exactamente como hasta ahora — cero regresión.
+  /// **En Android, `vibrate` y DESPUÉS `errorNotification`** (17-12-2026).
+  /// Hasta entonces Android daba solo `vibrate`, el golpe pesado; desde que
+  /// [flag] da ese mismo golpe, una mina necesita algo que una bandera no da.
+  /// `errorNotification` es allí `HapticFeedbackConstants.REJECT`, que AOSP
+  /// toca como `EFFECT_DOUBLE_CLICK`: el doble golpe con el que el propio
+  /// sistema dice «no» (la huella que no entra). Pero **solo desde API 30**,
+  /// y el mínimo de Flutter es 24: por debajo Flutter no lo pide y no avisa.
+  /// Por eso no va solo: ahí la mina sigue siendo el golpe pesado de siempre
+  /// —igual que la bandera, y lo que la distingue es lo que se ve—.
+  ///
+  /// **Y el orden aquí SÍ importa, al revés que en iOS.** En Android los dos
+  /// van al mismo motor, y una vibración táctil nueva corta la que está
+  /// sonando (`VibratorManagerService`, a igual importancia gana la nueva).
+  /// Con el doble golpe detrás, lo que se siente es el doble golpe; delante,
+  /// el golpe pesado lo cortaría y la mina volvería a sentirse como una
+  /// bandera. En iOS van por motores distintos (ver arriba) y no se cortan.
   static void mistake() {
-    // El orden importa poco entre dos llamadas síncronas, pero se deja el
-    // patrón delante: es el que hay que sentir, y el zumbido es el refuerzo.
     if (defaultTargetPlatform == TargetPlatform.iOS) {
+      // El patrón delante: es el que hay que sentir, y el zumbido el refuerzo.
+      _vibrar(HapticFeedback.errorNotification);
+      _vibrar(HapticFeedback.vibrate);
+    } else {
+      _vibrar(HapticFeedback.vibrate);
       _vibrar(HapticFeedback.errorNotification);
     }
-    _vibrar(HapticFeedback.vibrate);
   }
 
   /// Todas pasan por aquí: pide la vibración sin esperarla y, si el sistema la
