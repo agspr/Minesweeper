@@ -15,7 +15,10 @@ Needed), and resubmitted with build 20 on 2026-12-15 — see State below. Build
 a 1.0.0 build could no longer go out as an update; the next App Store release
 needs a new `version:`. IPAs 18 and 19
 are archived, not uploaded. The «Hay una versión nueva» number
-(`publicar-version.js`, docs/CONSTRUIR.md) has not been published for 17–20.
+(`publicar-version.js`, docs/CONSTRUIR.md) is **20 on both platforms**,
+published 2026-12-16 at André's go — the first time for Minesweeper:
+`public/versiones` had no `minesweeper` entry before, so no copy of the app
+had ever shown the notice. Android players still on 16 see it now.
 
 Written 2026-11-23, updated 2026-11-24. If this feels stale, check `git log -5`,
 `LAUNCH_AUDIT.md` and `legal/PENDIENTE.md` before trusting anything below.
@@ -109,9 +112,10 @@ to find:
 
 Accounts, friendships, leaderboard, invitations, purchases, ads and the
 platform screens (Más, sign-in, account deletion) come from the `juegos_senda`
-package, pinned **by tag, never by branch** (`ref: package-v0.89.4`). Moving
+package, pinned **by tag, never by branch** (`ref: package-v0.89.5` on `main`
+since 2026-12-11, after build 20, which carries 0.89.4). Moving
 the pin pulls in everything since; the 0.90.x line changes ads, so Minesweeper
-gets patch tags on its own line when it needs a fix (0.89.2–0.89.4, shared
+gets patch tags on its own line when it needs a fix (0.89.2–0.89.5, shared
 with Nona).
 
 «Otros Juegos Senda» in Más is `lib/otros_juegos.dart`: CINCO, Nona, Minigrama
