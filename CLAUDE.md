@@ -4,35 +4,34 @@ Daily minesweeper by SENDA LLC, part of the **Juegos Senda** family (alongside
 CINCO, Nona and Minigrama). Flutter, iOS + Android. Bundle id and package
 `com.sendallc.minesweeper`; App Store ID `6830734481`. The name is
 **Buscaminas** in Spanish (home screen, store listings) and **Minesweeper** in
-English. Current version: `1.0.0+20` (2026-12-11: Flutter 3.47.9 and Firestore
-updated for the compromised eMudhra CA, no code changes), **live in both
-stores**: Google Play production (full rollout, `completed`, checked
-2026-12-16) and the **App Store since 2026-12-16** (released 19:38 UTC, 3:38 PM
-in Puerto Rico; Remove Ads approved with it). The App Store road: version 1.0.0
-was submitted with build 16 on 2026-11-25, **rejected** (2.1 Information
-Needed), and resubmitted with build 20 on 2026-12-15 — see State below. Build
-20 was chosen over 17 for the eMudhra fix, and because once 1.0.0 was approved
-a 1.0.0 build could no longer go out as an update; the next App Store release
-needs a new `version:`. IPAs 18 and 19
-are archived, not uploaded. The «Hay una versión nueva» number
-(`publicar-version.js`, docs/CONSTRUIR.md) is **20 on both platforms**,
-published 2026-12-16 at André's go — the first time for Minesweeper:
-`public/versiones` had no `minesweeper` entry before, so no copy of the app
-had ever shown the notice. Android players still on 16 see it now.
+English. Current version: **`1.0.1+21`, live in both stores since
+2026-12-17** (Play production `completed`, full rollout; App Store 1.0.1
+`READY_FOR_SALE`): the flag haptic made stronger after an iPhone player found
+it weak (`NonaHaptics.flag`: heavy impact on iPhone, the system's long-press
+click on Android, where Flutter's `heavyImpact` is *weaker* than
+`lightImpact`), and package 0.89.5. André asked for it to go «straight to
+production»; both stores approved it the same day it was submitted (App Store
+submission `ffca1e9a`, 13:16 UTC). The «Hay una versión nueva» number
+(`publicar-version.js`, docs/CONSTRUIR.md) is **21 on both platforms**,
+published 2026-12-17 at André's word that 21 was live (read back: CINCO and
+Nona untouched).
 
-**Build 1.0.1 (21)** (2026-12-17, André: «upload straight to production»):
-the flag haptic made stronger after an iPhone player found it weak
-(`NonaHaptics.flag`: heavy impact on iPhone, the system's long-press click on
-Android, where Flutter's `heavyImpact` is *weaker* than `lightImpact`), and
-package 0.89.5. **Sent for review in Play production** the same day (full
-rollout, managed publishing off: live by itself once approved). App Store:
-version 1.0.1 created by API, What's New en-US/es-MX, the build-20 review
-video re-attached (a new version copies the review notes but not the
-attachment), build 21 attached and **submitted for review** 2026-12-17 13:16
-UTC (submission `ffca1e9a`, release automatic after approval). The review
-notes are 1.0.0's, unchanged: they still say «this build, 1.0.0 (20)» and
-that Remove Ads is «submitted with this version». Once each store has it live, publish 21 with
-`publicar-version.js` — at André's go, as with 20.
+Before it, `1.0.0+20` (2026-12-11: Flutter 3.47.9 and Firestore updated for
+the compromised eMudhra CA, no code changes), live on Play and on the **App
+Store since 2026-12-16** (released 19:38 UTC; Remove Ads approved with it).
+The App Store road: version 1.0.0 was submitted with build 16 on 2026-11-25,
+**rejected** (2.1 Information Needed), and resubmitted with build 20 on
+2026-12-15 — see State below. IPAs 18 and 19 are archived, not uploaded. The
+update notice went out for the first time with 20 (2026-12-16):
+`public/versiones` had no `minesweeper` entry before.
+
+**Every App Store release needs a new `version:`**: Apple takes no more builds
+for a version once it is on sale. **The review notes are stale**: 1.0.1 copied
+1.0.0's, which say «this build, 1.0.0 (20)» and that Remove Ads is «submitted
+with this version», and the next version will copy them again. Fix them (with
+André's OK: it is text to Apple) before the next submission. A new version also
+copies the notes but **not** the review attachment: re-attach the build-20
+recording (`minesweeper-app-review-build-20.mp4`, done by API for 1.0.1).
 
 Written 2026-11-23, updated 2026-11-24. If this feels stale, check `git log -5`,
 `LAUNCH_AUDIT.md` and `legal/PENDIENTE.md` before trusting anything below.
