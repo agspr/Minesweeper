@@ -1,9 +1,9 @@
 name: nona
 description: "Nona — Sudoku del día. Parte de Juegos Senda."
 publish_to: 'none'
-# Sigue siendo 1.0.0: Minesweeper no está a la venta en ninguna tienda (Play
-# solo en pruebas internas, App Store sin enviar), así que no hay versión
-# READY_FOR_SALE que obligue a subirla (docs/CONSTRUIR.md §1).
+# 1.0.1 desde la 21: la 1.0.0 está a la venta en el App Store desde el
+# 16-12-2026, y Apple no admite más builds de una versión ya publicada
+# (docs/CONSTRUIR.md §1). Hasta la 20, todas fueron 1.0.0.
 #
 # La 15 fue la primera build de las DOS plataformas a la vez (las 11-14 fueron
 # solo AAB, desde Windows). La 16 lleva respecto a la 15 (24-11-2026): el
@@ -27,7 +27,12 @@ publish_to: 'none'
 # La 20 (11-12-2026), también 1.0.0: recompilada con Flutter 3.47.9 / Dart
 # 3.13.7 y con Firebase como Nona (Firestore 6.10.2; en iOS,
 # FirebaseFirestore 12.19.3) por el aviso de la CA intermedia de eMudhra.
-version: 1.0.0+20
+#
+# La 21 (17-12-2026), 1.0.1: la bandera se siente (un jugador de iPhone la
+# encontraba floja; en iPhone es el impacto pesado, en Android el golpe largo
+# del sistema, y la mina en Android añade el doble golpe) y el paquete 0.89.5
+# (la solicitud de amistad dice desde qué juego llegó).
+version: 1.0.1+21
 
 environment:
   sdk: ^3.13.0
@@ -46,6 +51,8 @@ dependencies:
   juegos_senda:
     git:
       url: https://github.com/agspr/juegos-senda.git
+      # 0.89.5 = 0.89.4 + la solicitud de amistad dice desde qué juego llegó,
+      # y aceptar a quien no tiene este juego lo explica (11-12-2026); la
       # 0.89.4 = 0.89.3 + en «Otros Juegos Senda» el nombre se encoge en vez
       # de cortarse (9-12-2026: al añadir Minigrama, a 360 pt y en español
       # salía «Minigra…»); la 0.89.3 = 0.89.2 + Haptics que se traga una
