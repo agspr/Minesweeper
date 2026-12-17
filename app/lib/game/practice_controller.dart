@@ -24,10 +24,7 @@ import 'grid.dart';
 import 'mine_generator.dart';
 import 'sudoku_board.dart';
 
-enum PracticeGameMode {
-  senda,
-  classic,
-}
+enum PracticeGameMode { senda, classic }
 
 /// Genera en un isolate un tablero de Buscaminas resoluble sin adivinar.
 Map<String, dynamic>? _generateInIsolate((int, int) args) {
@@ -322,7 +319,7 @@ class PracticeController extends ChangeNotifier {
 
     _selected = cell;
     if (_notesMode) {
-      NonaHaptics.tap();
+      NonaHaptics.flag();
       flagSelected();
     } else {
       if (b.isFlagged(cell)) {
@@ -335,14 +332,15 @@ class PracticeController extends ChangeNotifier {
     }
   }
 
-  /// Pulsación larga sobre una casilla: alterna bandera directamente con respuesta háptica.
+  /// Pulsación larga sobre una casilla: alterna bandera directamente, con el
+  /// golpe de bandera ([NonaHaptics.flag]), el mismo que el modo Bandera.
   void longPressCellOnBoard(int cell) {
     final b = _board;
     if (b == null || isFinished) return;
     if (_soloLaSalida(b, cell)) return;
     if (!b.isRevealed(cell)) {
       _selected = cell;
-      NonaHaptics.select();
+      NonaHaptics.flag();
       flagSelected();
     }
   }

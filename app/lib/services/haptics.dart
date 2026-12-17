@@ -7,13 +7,14 @@
 /// los eventos que importan no pueden sentirse igual, o la háptica deja de
 /// informar.
 ///
-/// ## Los tres escalones
+/// ## Los cuatro escalones
 ///
 /// | escalón   | qué se le pide al sistema        | cuándo                    |
 /// |-----------|----------------------------------|---------------------------|
 /// | [select]  | `selectionClick`                 | mover la selección        |
-/// | [tap]     | `lightImpact`                    | cualquier BOTÓN           |
-/// | [mistake] | `errorNotification` + `vibrate`  | escribir un dígito malo   |
+/// | [tap]     | `lightImpact`                    | cualquier BOTÓN, cavar    |
+/// | [flag]    | `heavyImpact` (iOS)              | poner o quitar bandera    |
+/// | [mistake] | `errorNotification` + `vibrate`  | pisar una mina            |
 ///
 /// El de la selección es más tenue que el de los botones a propósito: se
 /// dispara al pasear el dedo por 81 casillas buscando dónde escribir, y con el
@@ -72,6 +73,29 @@ abstract final class NonaHaptics {
   /// que sabe si la selección ha cambiado de verdad: volver a tocar la casilla
   /// ya seleccionada no mueve nada y no debe vibrar.
   static void select() => _vibrar(HapticFeedback.selectionClick);
+
+  /// Poner o quitar una bandera: en modo Bandera o con la pulsación larga.
+  ///
+  /// **En iPhone, `heavyImpact`: el golpe suelto más fuerte que da UIKit.** Lo
+  /// pidió un jugador de iPhone (17-12-2026): la bandera se sentía floja. Y lo
+  /// era, por los dos caminos: la pulsación larga daba [select], el tic más
+  /// tenue del juego, justo con el dedo quieto sobre el cristal; y el modo
+  /// Bandera daba [tap], el MISMO golpe que cavar, así que quien estaba en el
+  /// modo equivocado no podía notarlo sin mirar. Ahora cavar y marcar se
+  /// distinguen al tacto, y como sigue siendo UN golpe no se confunde con el
+  /// patrón de [mistake].
+  ///
+  /// **En Android, `lightImpact`, el golpe de [tap]**: lo que el modo Bandera
+  /// ya daba allí; la pulsación larga sube del tic (`CLOCK_TICK`) a ese golpe
+  /// (`VIRTUAL_KEY`). `heavyImpact` no, porque Flutter lo convierte en
+  /// `CONTEXT_CLICK`, y lo que se siente con cada constante lo decide el
+  /// fabricante: en muchos es MÁS flojo que `VIRTUAL_KEY`. Sin una queja desde
+  /// Android, ahí no se sube a ciegas.
+  static void flag() => _vibrar(
+    defaultTargetPlatform == TargetPlatform.iOS
+        ? HapticFeedback.heavyImpact
+        : HapticFeedback.lightImpact,
+  );
 
   /// Fallo: el patrón de error del sistema, y encima el zumbido de alerta.
   ///

@@ -266,7 +266,7 @@ class DailyController extends ChangeNotifier {
 
     _selected = cell;
     if (_notesMode) {
-      NonaHaptics.tap();
+      NonaHaptics.flag();
       flagSelected();
     } else {
       if (b.isFlagged(cell)) {
@@ -279,8 +279,8 @@ class DailyController extends ChangeNotifier {
     }
   }
 
-  /// Pulsación larga sobre una casilla del tablero: alterna bandera directamente
-  /// con respuesta háptica distintiva.
+  /// Pulsación larga sobre una casilla del tablero: alterna bandera directamente,
+  /// con el golpe de bandera ([NonaHaptics.flag]), el mismo que el modo Bandera.
   void longPressCellOnBoard(int cell) {
     final b = _board;
     if (b == null || isFinished) return;
@@ -288,7 +288,7 @@ class DailyController extends ChangeNotifier {
     startTimer();
     if (!b.isRevealed(cell)) {
       _selected = cell;
-      NonaHaptics.select();
+      NonaHaptics.flag();
       flagSelected();
     }
   }
