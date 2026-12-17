@@ -42,6 +42,19 @@ KEY_PATH = args.key
 PKG = args.pkg
 AAB_PATH = os.path.abspath(args.aab)
 
+# El nombre de versión sale del AAB archivado (minesweeper-<versión>-<build>.aab)
+# o, si se sube el de app/build, del pubspec. Estuvo escrito a mano como «1.0.0»
+# hasta la 21 (17-12-2026), que es la 1.0.1: la release y sus notas habrían
+# dicho una versión que el binario no es.
+import re
+_m = re.match(r"minesweeper-(\d+\.\d+\.\d+)-\d+\.aab$", os.path.basename(AAB_PATH))
+if _m:
+    VERSION_NAME = _m.group(1)
+else:
+    _pubspec = os.path.join(os.path.dirname(__file__), "..", "app", "pubspec.yaml")
+    with open(_pubspec, encoding="utf-8") as _f:
+        VERSION_NAME = re.search(r"^version:\s*([\d.]+)\+", _f.read(), re.M).group(1)
+
 if not os.path.isfile(AAB_PATH):
     print(f"Error: AAB not found at {AAB_PATH}!")
     sys.exit(1)
@@ -111,18 +124,18 @@ try:
         "track": "internal",
         "releases": [
             {
-                "name": f"1.0.0 ({version_code})",
+                "name": f"{VERSION_NAME} ({version_code})",
                 "versionCodes": [str(version_code)],
                 "status": "completed",
                 "releaseNotes": [
                     {
                         "language": "es-419",
-                        "text": f"Buscaminas 1.0.0 ({version_code})"
+                        "text": f"Buscaminas {VERSION_NAME} ({version_code})"
                         + (f":\n{args.notes_es}" if args.notes_es else ""),
                     },
                     {
                         "language": "en-US",
-                        "text": f"Minesweeper 1.0.0 ({version_code})"
+                        "text": f"Minesweeper {VERSION_NAME} ({version_code})"
                         + (f":\n{args.notes_en}" if args.notes_en else ""),
                     }
                 ]
@@ -139,7 +152,7 @@ try:
     commit_res = requests.post(f"{BASE}/edits/{eid}:commit", headers=headers)
     if commit_res.status_code not in (200, 201):
         raise RuntimeError(f"Error committing edit: {commit_res.status_code} {commit_res.text}")
-    print(f"🎉 Edit committed successfully! Minesweeper 1.0.0 ({version_code}) is live on Internal Testing!")
+    print(f"🎉 Edit committed successfully! Minesweeper {VERSION_NAME} ({version_code}) is live on Internal Testing!")
 
 except Exception as e:
     print(f"\nERROR: {e}")

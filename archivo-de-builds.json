@@ -346,7 +346,8 @@
         "fichero": "minesweeper-1.0.1-21-simbolos.zip",
         "bytes": 8610630,
         "sha256": "91b9983cca9f3a9531f413b79e462bcf34d7b109de8cd8dd13caa5871c9fd793"
-      }
+      },
+      "tienda": "App Store Connect, 17-12-2026 · Play pruebas internas, 17-12-2026"
     }
   },
   "paquete_android": "com.sendallc.minesweeper",
