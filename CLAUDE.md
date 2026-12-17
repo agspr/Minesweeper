@@ -28,7 +28,10 @@ package 0.89.5. **Sent for review in Play production** the same day (full
 rollout, managed publishing off: live by itself once approved). App Store:
 version 1.0.1 created by API, What's New en-US/es-MX, the build-20 review
 video re-attached (a new version copies the review notes but not the
-attachment). Once each store has it live, publish 21 with
+attachment), build 21 attached and **submitted for review** 2026-12-17 13:16
+UTC (submission `ffca1e9a`, release automatic after approval). The review
+notes are 1.0.0's, unchanged: they still say «this build, 1.0.0 (20)» and
+that Remove Ads is «submitted with this version». Once each store has it live, publish 21 with
 `publicar-version.js` — at André's go, as with 20.
 
 Written 2026-11-23, updated 2026-11-24. If this feels stale, check `git log -5`,
