@@ -28,8 +28,10 @@ update notice went out for the first time with 20 (2026-12-16):
 **Every App Store release needs a new `version:`**: Apple takes no more builds
 for a version once it is on sale. **The review notes are stale**: 1.0.1 copied
 1.0.0's, which say «this build, 1.0.0 (20)» and that Remove Ads is «submitted
-with this version», and the next version will copy them again. Fix them (with
-André's OK: it is text to Apple) before the next submission. A new version also
+with this version», and the next version will copy them again. **André
+decided (2026-12-17) to fix them with the next release**: draft the change and
+show it to him (it is text to Apple) before that submission — the checklist is
+in docs/CONSTRUIR.md §5. A new version also
 copies the notes but **not** the review attachment: re-attach the build-20
 recording (`minesweeper-app-review-build-20.mp4`, done by API for 1.0.1).
 

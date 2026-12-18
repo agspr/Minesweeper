@@ -51,8 +51,9 @@ python3 tools/archivar_build.py verificar
 
 Se sube en `app/pubspec.yaml`, línea `version:`, con el porqué escrito al lado.
 
-- Mientras Minesweeper **no esté a la venta**, se queda en `1.0.0` y solo sube
-  el número de build.
+- Hasta salir a la venta se quedó en `1.0.0` y solo subía el número de build.
+  La 1.0.0 está a la venta desde el 16-12-2026 y la 1.0.1 (21) desde el
+  17-12-2026: **la próxima build ya es 1.0.2 o más**.
 - En cuanto una versión esté `READY_FOR_SALE` en Apple, la siguiente build tiene
   que subir el de versión: Apple no deja reenviar una versión a la venta, y un
   build cuyo número no coincide con la entrada de versión **sube bien y no se
@@ -206,6 +207,26 @@ la subió esta sesión a petición suya (24-11-2026). Después, el registro:
 - **Cumplimiento de exportación:** desde la 16, `Info.plist` declara
   `ITSAppUsesNonExemptEncryption = false` (como CINCO y Minigrama). La 15 no la
   lleva y espera la respuesta a mano en App Store Connect.
+
+### Una versión nueva del App Store, antes de enviarla a revisión
+
+Enviar lo decide André; esto es lo que hay que dejar bien antes. La versión se
+crea por la API (`POST /v1/appStoreVersions`, como la 1.0.1 el 17-12-2026), y
+**copia de la anterior las notas de revisión, pero no el adjunto**:
+
+- **Las notas de revisión están desfasadas y hay que corregirlas en la próxima
+  versión.** Son las de la 1.0.0 (`store/review/notas-app-review-en.txt`):
+  dicen «this build, 1.0.0 (20)» y que Remove Ads va «submitted with this
+  version». La 1.0.1 salió con ellas así; André decidió el 17-12-2026 dejarlo
+  para la siguiente. Redactar el cambio, enseñárselo a André (es texto para
+  Apple) y, con su visto bueno, ponerlo en `appStoreReviewDetails` y en el
+  `.txt`.
+- **Volver a adjuntar la grabación** de App Review: la de la build 20
+  (`minesweeper-app-review-build-20.mp4`, el original en
+  `~/Downloads/WhatsApp Video 2026-12-15 at 08.59.08.mp4`, 40 MB: la única
+  copia en este Mac, fuera del repo y del archivo). Las notas la citan,
+  y sin ella Apple puede volver a pedirla (2.1).
+- «What's New» en en-US y es-MX, y la build adjunta a la versión.
 
 ### Cuando ya está a la venta: publicar su número
 
