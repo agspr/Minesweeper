@@ -186,11 +186,27 @@
           }
         },
         {
+          "client_id": "708221297560-huchsh1or3u0hs20pot584pjc32a466j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sendallc.minesweeper",
+            "certificate_hash": "657f063fc8931b45acecdcfdd9449a7424994bdd"
+          }
+        },
+        {
           "client_id": "708221297560-jdfeso8suro36654kg3kocbb4tpe4mtc.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.sendallc.minesweeper",
             "certificate_hash": "60c74d28e1c7580df15ae504193fc9fa7801f142"
+          }
+        },
+        {
+          "client_id": "708221297560-qqo8j9k8haq1jgvvi45lmbbjijb5ivoi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sendallc.minesweeper",
+            "certificate_hash": "eed42c253791ead6066087170cae034b8e3dc71b"
           }
         },
         {
