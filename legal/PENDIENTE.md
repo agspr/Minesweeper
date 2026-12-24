@@ -2017,3 +2017,20 @@ Lo que dejaste anotado para este día:
 
 Las páginas legales no cambian: ya describen la app de iOS.
 
+
+## 24-12-2026 — Fichas de privacidad: historial de compras (agente de sendapr.com)
+
+**Hecho con el visto bueno de André, después de repasar el código.** La app vende «Quitar anuncios»
+(`removeAdsId` en `app/lib/nona_config.dart`) y registra el evento `compra_quitar_anuncios`, pero ninguna
+ficha declaraba el historial de compras.
+
+- **App Store (publicado hoy, ya visible):** añadido **Historial de compras** (analítica; no vinculado a la
+  persona; sin rastreo). La etiqueta pasa a 11 tipos.
+- **Play · Seguridad de los datos (guardado, SIN enviar a revisión):** añadido **Historial de compras** (opcional;
+  recogido, no compartido; no efímero; analítica). Nombre, correo e ID de usuario ya eran opcionales.
+
+**Para el agente de desarrollo:**
+1. `store/play-data-safety.csv` dice todavía Historial de compras = `false`. **No lo importes en Play Console tal
+   cual: desharía lo de hoy.**
+2. Los cambios de Play siguen como «cambios sin enviar» en *Publishing overview*; los envía André.
+3. Si una build cambia anuncios, compras o analítica, avisa antes: hay que repasar las dos fichas.
