@@ -2034,3 +2034,36 @@ ficha declaraba el historial de compras.
    cual: desharía lo de hoy.**
 2. Los cambios de Play siguen como «cambios sin enviar» en *Publishing overview*; los envía André.
 3. Si una build cambia anuncios, compras o analítica, avisa antes: hay que repasar las dos fichas.
+
+## 26-12-2026 — Fichas de privacidad alineadas con el código (agente de sendapr.com, por orden de André: «decide según el código»)
+
+**Criterio.** Los siete juegos de Senda comparten el mismo SDK de anuncios y analítica (`juegos_senda`: AdMob con
+`AdRequest()` plano, consentimiento UMP y luego ATT, sin `setUserId`/`SentryUser` y sin leer el IDFA por su cuenta).
+Todo lo que ese SDK recoge se declara **igual en los siete**; solo cambian las filas propias de cada juego.
+En App Store, «funcionalidad» incluye *prevenir el fraude* (definición de Apple), que es lo que Play ya declara como
+«Fraude» para esos mismos cinco tipos; y «rastreo» se marca porque Apple pone como ejemplo un SDK de terceros que
+combina los datos de la app con los de otras apps para segmentar o medir publicidad.
+
+**Modelo App Store (publicado hoy en los siete, releído en vivo con la página recargada):**
+
+| Tipo | Finalidades | Vinculado | Rastreo |
+|---|---|---|---|
+| Ubicación aproximada | funcionalidad, analítica, publicidad de terceros | No | **Sí** |
+| ID de dispositivo | funcionalidad, analítica, publicidad de terceros | No | **Sí** |
+| Interacción con el producto | funcionalidad, analítica, publicidad de terceros | No | **Sí** |
+| Datos de publicidad | analítica, publicidad de terceros | No | **Sí** |
+| Datos de fallos · Rendimiento | funcionalidad, analítica, publicidad de terceros | No | No |
+| ID de usuario · nombre · correo · contenido de juego | funcionalidad | Sí | No |
+| Historial de compras | analítica | No | No |
+
+**Play (Data safety):** los cambios del 24-12 se **enviaron a revisión el 26-12** (Google tarda hasta ~7 días;
+mientras tanto sigue publicada la versión anterior). Con esto, la nota anterior de «los envía André» queda cerrada.
+
+**Qué cambié hoy en la ficha de App Store de este juego:**
+- ID de dispositivo: añadidas *funcionalidad* y *analítica*. Interacción con el producto: añadidas *funcionalidad* y *publicidad de terceros*, y **rastreo = Sí**.
+- Datos de publicidad: añadida *analítica*. Fallos y rendimiento: añadidas *analítica* y *publicidad de terceros*.
+- Ubicación aproximada ya estaba bien (rastreo = Sí).
+
+**Para el agente de desarrollo:** si una build cambia anuncios, consentimiento, compras, analítica o el inicio de
+sesión (o alguien añade `setUserId`/`setUserIdentifier`), avisa antes: hay que repasar las dos fichas **y las de los
+otros seis juegos**, porque el SDK es el mismo. Mientras `juegos_senda` no cambie, no hay nada que hacer aquí.
